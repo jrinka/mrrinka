@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { courseSchema, courseSectionName, itemSchema } from "../lib/schema";
 import { courses, publicCourse } from "../lib/content";
+import { splitGuideSections } from "../lib/guide-sections";
 import { getTextTypeExample, textTypeGuideIds } from "../lib/text-type-guides";
 test("all course seeds have valid references and working activities", () => {
   for (const course of courses) {
@@ -163,5 +164,23 @@ test("numbered worked examples match the published guide headings in order", () 
     assert.deepEqual(additional.map(item => item.marker), markers, guide.title);
     assert.equal(new Set(additional.map(item => item.key)).size, additional.length, guide.title);
     for (const { shortTitle } of [example, ...additional]) assert.ok(shortTitle.trim(), guide.title);
+  }
+});
+
+test("each registered reading follows the sections and passages of its own example", () => {
+  for (const id of Object.values(textTypeGuideIds)) {
+    const guide = getTextTypeExample(id)!;
+    const item = publicCourse(guide.courseId).items.find(item => item.id === id)!;
+    const worked = item.body.split("## Worked example\n")[1];
+    const bodies = worked.split(/^## Additional worked example: .+\n/gm);
+    for (const [index, option] of [guide, ...(guide.additional ?? [])].entries()) {
+      const reading = option.reading;
+      if (!reading) continue;
+      const sections = splitGuideSections(bodies[index]);
+      assert.deepEqual(sections.map(section => section.id), Object.keys(reading.sections), option.shortTitle);
+      for (const { passage } of Object.values(reading.sections)) {
+        if (passage !== null) assert.ok(reading.passages[passage]?.paragraphs.length, option.shortTitle);
+      }
+    }
   }
 });

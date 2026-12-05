@@ -1,4 +1,21 @@
+import type { LiteraryReading } from "./literary-reading";
 import type { CourseId } from "./schema";
+import { articleExample } from "./article-example";
+import { bayAtNiceExample } from "./bay-at-nice-example";
+import { caughtExample } from "./caught-example";
+import { chatbotExample } from "./chatbot-example";
+import { divisionsExample } from "./divisions-example";
+import { dumplingsExample } from "./dumplings-example";
+import { halloweenCandyExample } from "./halloween-candy-example";
+import { letterExample } from "./letter-example";
+import { microdramasExample } from "./microdramas-example";
+import { opinionExample } from "./opinion-example";
+import { paperweightExample } from "./paperweight-example";
+import { podcastExample } from "./podcast-example";
+import { poetryExample } from "./poetry-example";
+import { proseExample } from "./prose-example";
+import { rubbishExample } from "./rubbish-example";
+import { speechExample } from "./speech-example";
 
 export const textTypeGuideIds = {
   advertorial: "ccb7ce91-2ed6-4114-9626-e51733d172c0",
@@ -20,6 +37,7 @@ export const textTypeGuideIds = {
 } as const;
 
 type AdditionalExample = {
+  reading?: LiteraryReading;
   key: string;
   marker: string;
   title: string;
@@ -28,6 +46,7 @@ type AdditionalExample = {
 };
 
 type TextTypeExample = {
+  reading?: LiteraryReading;
   shortTitle: string;
   additional?: AdditionalExample[];
   courseId: CourseId;
@@ -43,11 +62,13 @@ const examples: Record<string, TextTypeExample> = {
     description: "Trace how a parent’s story shifts between family experience, product claims and a recommendation in openly sponsored writing.",
   },
   [textTypeGuideIds.podcast]: {
+    reading: podcastExample,
     shortTitle: "The Happiness Lab",
     courseId: "language-literature", kind: "podcast", title: "The Happiness Lab — The War For Kindness",
     description: "Follow how two speakers make empathy understandable, practical and voluntary through framing, comparisons and a classroom example.",
   },
   [textTypeGuideIds.letter]: {
+    reading: letterExample,
     shortTitle: "Letter to Thom",
     courseId: "language-literature", kind: "letter", title: "Letter to Thom — John Steinbeck",
     description: "Follow how a father combines reassurance, ethical distinctions and practical advice while respecting his son’s feelings.",
@@ -58,31 +79,63 @@ const examples: Record<string, TextTypeExample> = {
     description: "Connect photographs, language of wonder, practical details and visible choices to see how a webpage promotes an experience.",
   },
   [textTypeGuideIds.article]: {
+    reading: articleExample,
     shortTitle: "Lensa AI",
     courseId: "language-literature", kind: "article", title: "Lensa AI and artists’ work — Brendan Paul Murphy",
     description: "Explore how familiar images make a technical dispute approachable while preserving concern about its consequences.",
     additional: [
       {
+        reading: microdramasExample,
         key: "microdramas", marker: "Microdramas",
         shortTitle: "Microdramas", title: "Microdramas and binge-watching — Johnny Chan",
         description: "Examine how familiar examples and a reinforcing sequence explain sustained viewing, while qualifications limit the claims about AI and possible solutions.",
       },
+      {
+        key: "rubbish", marker: "I dress up as rubbish",
+        shortTitle: "I dress up as rubbish", title: "Experience: I dress up as rubbish — Shoji Yamasaki, as told to Annalise Smith",
+        description: "Follow a dancer’s account of making a 15-second TikTok duet and examine how the profile changes what readers notice about litter.",
+        reading: rubbishExample,
+      },
     ],
   },
   [textTypeGuideIds.speech]: {
+    reading: speechExample,
     shortTitle: "Helen Clark’s eulogy",
     courseId: "language-literature", kind: "speech", title: "Eulogy for Sir Edmund Hillary — Helen Clark",
     description: "Trace how extraordinary achievement, shared mourning and practical service become an invitation to continue a legacy of compassion.",
   },
   [textTypeGuideIds.opinion]: {
+    reading: opinionExample,
     shortTitle: "Netball",
     courseId: "language-literature", kind: "opinion", title: "Should Netball Be Our National Sport? — Alasdair McClintock",
     description: "Follow teasing reversals, self-deprecation and shared affection as a sports column builds its case for recognition.",
+    additional: [
+      {
+        key: "dumplings", marker: "Dumplings",
+        shortTitle: "Dumplings", title: "Dumplings and common humanity — Joseph de Weck",
+        description: "Trace how a joke about a shortcut in the kitchen becomes an argument about what people across cultures share.",
+        reading: dumplingsExample,
+      },
+      {
+        key: "chatbot", marker: "Chatbot friendship",
+        shortTitle: "Chatbot friendship", title: "What if a Chatbot Really Could Be a Friend? — Karen L Fingerman and Ryan Moore",
+        description: "Compare the label maker at the start with the dishwasher at the end to see how the writers qualify their invitation to try AI.",
+        reading: chatbotExample,
+      },
+    ],
   },
   [textTypeGuideIds.blog]: {
     shortTitle: "Follow your dreams",
     courseId: "language-literature", kind: "blog", title: "Follow your dreams — Oliver Emberton",
     description: "Connect a conversational voice, bee illustrations and practical advice to see how the post makes focused effort seem necessary and achievable.",
+    additional: [
+      {
+        key: "halloween-candy", marker: "Halloween candy",
+        shortTitle: "Halloween candy", title: "Why You Should Eat Halloween Candy With Your Kids — Erin Parks",
+        description: "Track how the headings, snippets of parental self-talk, and final address turn advice about children into a task for the adult reader.",
+        reading: halloweenCandyExample,
+      },
+    ],
   },
   [textTypeGuideIds.cartoon]: {
     shortTitle: "The History of Technology",
@@ -129,6 +182,7 @@ const examples: Record<string, TextTypeExample> = {
     ],
   },
   [textTypeGuideIds.prose]: {
+    reading: proseExample,
     shortTitle: "Moon Tiger",
     courseId: "literature", kind: "prose", title: "Moon Tiger — Penelope Lively",
     description: "Follow a childhood accident through three perspectives and examine how each changes our understanding of rivalry and blame.",
@@ -140,6 +194,7 @@ const examples: Record<string, TextTypeExample> = {
     description: "Read a remembered meal through the contrast between enthusiastic hospitality and concealed distress.",
     additional: [
       {
+        reading: divisionsExample,
         key: "divisions", marker: "Divisions Upon Greek Ground",
         shortTitle: "Divisions Upon Greek Ground", title: "Divisions Upon Greek Ground — Lawrence Durrell",
         description: "Trace changes in atmosphere through a secluded house, a noisy boat, a forceful sea and the final image of growth.",
@@ -153,6 +208,7 @@ const examples: Record<string, TextTypeExample> = {
     description: "Follow how a dispute about savings becomes a conflict over marriage, with dialogue and silence beside the analysis.",
     additional: [
       {
+        reading: bayAtNiceExample,
         key: "bay-at-nice", marker: "The Bay at Nice",
         shortTitle: "The Bay at Nice", title: "The Bay at Nice — David Hare",
         description: "Trace a daughter’s attempt to speak as an equal through questions, an offered embrace, a rehearsed speech and final stillness.",
@@ -160,17 +216,20 @@ const examples: Record<string, TextTypeExample> = {
     ],
   },
   [textTypeGuideIds.poetry]: {
+    reading: poetryExample,
     shortTitle: "Up-Hill",
     courseId: "literature", kind: "poetry",
     title: "Up-Hill — Christina Rossetti",
     description: "Read the poem beside an analysis of voice, repeated questions and the developing promise of rest.",
     additional: [
       {
+        reading: paperweightExample,
         key: "paperweight", marker: "Paperweight",
         shortTitle: "The Paperweight", title: "The Paperweight — Gjertrud Schnackenberg",
         description: "Follow shifts in perspective, time and scale, and develop a supported reading that makes room for uncertainty.",
       },
       {
+        reading: caughtExample,
         key: "caught", marker: "Caught",
         shortTitle: "Caught", title: "Caught — Susan Adams",
         description: "Follow changing comparisons and distinguish attraction, constraint and the choice to return.",

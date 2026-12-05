@@ -4,6 +4,12 @@
 
 Continue Mr Rinka's site in this repository. Read AGENTS.md and docs/TEXT-TYPE-SOURCES.md. Pull current main before editing course JSON; retain stable IDs and teacher edits. Current branch github-main pushes to origin main; GitHub integration deploys to Vercel. Live site https://mrrinka.com. Check build and actual browser flows before pushing; confirm Vercel status afterward.
 
+## November 2026 classroom Paper 1 examples
+
+Opinion/commentary adds Dumplings and Chatbot friendship after Netball. Articles adds the as-told-to profile I dress up as rubbish after Microdramas. Blog post adds Halloween candy after Follow your dreams.
+
+The four readers use the classroom texts and guiding question. Each links to the publisher. The two Guardian readers also include credited details from the classroom page layouts. Source transcripts and passage mappings are in the individual example modules. The walkthroughs are editable in the existing course guide bodies.
+
 ## Export formats (25 September 2026)
 
 Student feedback prompted PDF and Word (.docx) options everywhere an export-format choice exists, including the standalone downloadable TPCASTT and SOAPSTone grids. Plain text and Markdown remain available. All generation runs locally in the browser; no export sends student writing to a server. Original export content and attribution are retained. See docs/EXPORTS.md for implementation, offline build instructions and verification. Older TXT/MD-only descriptions below are historical.
