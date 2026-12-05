@@ -5,11 +5,11 @@ export const dumplingsExample: LiteraryReading = {
   "author": "Joseph de Weck",
   "question": "How does the author use stylistic features to shape meaning in the text?",
   "questionCredit": "Supplied guiding question · classroom Paper 1",
-  "context": "A signed opinion column from The Guardian’s series The hill I will die on, October 30, 2026.",
+  "context": "From The Guardian’s opinion series The hill I will die on, October 30, 2026.",
   "wholeLabel": "Whole column",
   "image": {
     "url": "/examples/dumplings-layout.webp",
-    "alt": "The column’s headline and standfirst above a plate of dumplings, chopsticks and two dipping sauces against an orange background.",
+    "alt": "Below the headline and its short summary, an illustration shows a plate of dumplings, chopsticks, and two dipping sauces against an orange background.",
     "width": 954,
     "height": 576
   },
@@ -19,7 +19,7 @@ export const dumplingsExample: LiteraryReading = {
       "url": "https://www.theguardian.com/commentisfree/2026/oct/30/the-hill-i-will-die-on-dumplings-ultimate-proof-of-common-humanity"
     }
   ],
-  "credit": "Text by Joseph de Weck. Dumpling illustration by Guardian Design/Getty Images. The transcript follows the classroom edition. The layout detail comes from its first page. ChatGPT assisted in drafting the teaching commentary and model paragraph using the classroom text and teacher marking notes.",
+  "credit": "Text by Joseph de Weck. Illustration by Guardian Design/Getty Images. The transcript and layout follow the classroom edition. ChatGPT helped draft the commentary and model paragraph from the text and the teacher’s marking notes.",
   "passages": [
     {
       "title": "The headline and the supermarket",
@@ -81,7 +81,7 @@ export const dumplingsExample: LiteraryReading = {
       "passage": 2
     },
     "revisit-the-list-of-dumplings-at-the-end": {
-      "label": "The return to the table",
+      "label": "The final list of dishes",
       "phase": "Analyse",
       "passage": 3
     },
@@ -91,38 +91,38 @@ export const dumplingsExample: LiteraryReading = {
       "passage": null
     },
     "practice-and-transfer": {
-      "label": "Practice and transfer",
+      "label": "Write and revise a paragraph",
       "phase": "Write",
       "passage": null
     }
   },
   "firstReading": {
-    "prompt": "What is the funniest gap between what de Weck promises and what he actually finds? What serious idea survives the joke?",
-    "model": "De Weck announces a discovery big enough to change a life, then reveals ready-made wrappers. The mismatch made me laugh, but the questions that follow made me picture three different meals starting with that same sheet of dough.",
-    "complication": "The recipes keep their distinct names, fillings, and origins. The shared gesture matters precisely because each cook can make something different with it."
+    "prompt": "What does “life-changing” lead you to expect? What do the three questions about dinner make you notice?",
+    "model": "I laughed when the discovery turned out to be premade wrappers. Then I pictured three different meals starting with the same sheet of dough. I could see why that shortcut made de Weck think about what people share.",
+    "complication": "Look at the names and fillings. Even when the cooks use the same idea, each dish keeps something of the place it comes from."
   },
   "fields": [
     {
       "key": "contrast",
-      "label": "Your claim about the ending",
-      "hint": "What changes when the writer returns to naming dumplings?"
+      "label": "Your claim about the two lists",
+      "hint": "What do the dish names suggest at the end that they didn’t suggest in the supermarket?"
     },
     {
       "key": "evidence",
-      "label": "Two details to place together",
-      "hint": "Select one detail from the supermarket and one from the final two paragraphs."
+      "label": "Evidence from the opening and ending",
+      "hint": "Choose a few words from one supermarket question and from the final list."
     },
     {
       "key": "analysis",
       "label": "Your analytical paragraph",
-      "hint": "Explain what readers have learned to see in a dumpling between those two moments."
+      "hint": "Use one detail from the middle to explain why you read the second list differently."
     }
   ],
   "checks": [
-    "Does my claim explain what the humor lets de Weck say about belonging?",
-    "Have I kept the different recipes visible in my account of their shared form?",
-    "Have I explained how a particular word, comparison, or shift in register supports my reading?",
-    "Does my ending account for the difference between his playful certainty and his tentative explanations?"
+    "Have I explained what made the opening funny?",
+    "Have I shown what the dishes share and why their differences matter?",
+    "Which word, comparison, or change in tone supports my point?",
+    "Can I explain why the headline sounds different when de Weck repeats its claim?"
   ],
   "filename": "dumplings-analysis-notes"
 };

@@ -93,7 +93,7 @@ const examples: Record<string, TextTypeExample> = {
       {
         key: "rubbish", marker: "I dress up as rubbish",
         shortTitle: "I dress up as rubbish", title: "Experience: I dress up as rubbish — Shoji Yamasaki, as told to Annalise Smith",
-        description: "Follow a dancer’s account of making a 15-second TikTok duet and examine how the profile changes what readers notice about litter.",
+        description: "See how the dancer’s account of making a 15-second clip gets readers to look twice at a piece of litter.",
         reading: rubbishExample,
       },
     ],
@@ -113,13 +113,13 @@ const examples: Record<string, TextTypeExample> = {
       {
         key: "dumplings", marker: "Dumplings",
         shortTitle: "Dumplings", title: "Dumplings and common humanity — Joseph de Weck",
-        description: "Trace how a joke about a shortcut in the kitchen becomes an argument about what people across cultures share.",
+        description: "How does a joke about premade dumpling wrappers become a claim about what people share?",
         reading: dumplingsExample,
       },
       {
         key: "chatbot", marker: "Chatbot friendship",
         shortTitle: "Chatbot friendship", title: "What if a Chatbot Really Could Be a Friend? — Karen L Fingerman and Ryan Moore",
-        description: "Compare the label maker at the start with the dishwasher at the end to see how the writers qualify their invitation to try AI.",
+        description: "Compare the label maker and the dishwasher. When do the writers think a chatbot can help?",
         reading: chatbotExample,
       },
     ],
@@ -132,7 +132,7 @@ const examples: Record<string, TextTypeExample> = {
       {
         key: "halloween-candy", marker: "Halloween candy",
         shortTitle: "Halloween candy", title: "Why You Should Eat Halloween Candy With Your Kids — Erin Parks",
-        description: "Track how the headings, snippets of parental self-talk, and final address turn advice about children into a task for the adult reader.",
+        description: "Read the headings and the parents’ remarks. What does Parks ask adults to change about their own behavior?",
         reading: halloweenCandyExample,
       },
     ],

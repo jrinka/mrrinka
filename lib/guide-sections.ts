@@ -3,7 +3,14 @@ const legacySectionIds: Record<string, string> = {
   "make-divided-attention-recognizable": "make-divided-attention-recognisable",
   "keep-the-hero-recognizably-human": "keep-the-hero-recognisably-human",
   "sound-rhythm-and-meter": "sound-rhythm-and-metre",
-  "practice": "practise"
+  "practice": "practise",
+  "read-the-warning-under-caveat": "follow-the-early-qualification",
+  "compare-a-rant-with-a-polite-request": "read-the-change-from-anger-to-a-request",
+  "why-does-yamasaki-keep-making-videos": "read-the-turning-point-in-the-profile",
+  "what-does-with-add-to-the-headline": "identify-the-adult-in-the-headline",
+  "compare-the-verbs-in-the-headings": "compare-the-instructions-before-and-after-the-turn",
+  "what-can-one-family-story-show": "test-the-reach-of-a-family-anecdote",
+  "write-and-revise-a-paragraph": "practice-and-transfer"
 };
 
 export type GuideSection = { id: string; title: string; body: string };

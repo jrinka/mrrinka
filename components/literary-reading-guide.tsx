@@ -114,13 +114,13 @@ export default function LiteraryReadingGuide({ body, href, example, exampleHref 
           <Markdown>{section.body}</Markdown>
           {index === 0 && example.firstReading && <section className="infographic-notes" aria-label="First reading before the commentary">
             <h3>Try a first reading</h3>
-            <label className="field" htmlFor="literary-first-reading">Your provisional reading<span className="hint" id="literary-first-reading-hint">{example.firstReading.prompt}</span><textarea id="literary-first-reading" aria-describedby="literary-first-reading-hint" rows={5} maxLength={6000} value={firstReading} onChange={event => setFirstReading(event.target.value)} /></label>
-            <p className="hint">Write an idea before opening the guidance. Your first reading is included when you export your notebook in Practice &amp; transfer. Download before leaving this page.</p>
+            <label className="field" htmlFor="literary-first-reading">Your first impression<span className="hint" id="literary-first-reading-hint">{example.firstReading.prompt}</span><textarea id="literary-first-reading" aria-describedby="literary-first-reading-hint" rows={5} maxLength={6000} value={firstReading} onChange={event => setFirstReading(event.target.value)} /></label>
+            <p className="hint">Write your idea, then compare it with the sample. Choose My notes to download your work before you leave.</p>
             <button className="button secondary" type="button" disabled={!firstReading.trim()} aria-expanded={showFirstReading} aria-controls="literary-first-reading-response" onClick={() => setShowFirstReading(previous => !previous)}>{showFirstReading ? "Hide the possible reading" : "Compare with a possible reading"}</button>
             <div id="literary-first-reading-response" hidden={!showFirstReading}>
               <h4>A possible reading</h4><p>{example.firstReading.model}</p>
-              <h4>A complication to keep in view</h4><p>{example.firstReading.complication}</p>
-              <p className="hint">This is a reading to test against the {example.poem ? "poem" : "extract"}, not a score or a judgment of your writing.</p>
+              <h4>Another detail to consider</h4><p>{example.firstReading.complication}</p>
+              <p className="hint">Which details in the {example.poem ? "poem" : "text"} support your reading?</p>
             </div>
           </section>}
           {section.id === "practice-and-transfer" && <LiteraryNotes example={example} firstReading={firstReading} />}
@@ -140,7 +140,7 @@ function LiteraryNotes({ example, firstReading }: { example: LiteraryReading; fi
   const [values, setValues] = useState({ contrast: "", evidence: "", analysis: "" });
   const [format, setFormat] = useState<ExportFormat>("docx");
   return <section className="infographic-notes" aria-label={`${example.title} analysis notebook`}>
-    <StudentInputLabel className="mono notebook-label">YOUR NOTES</StudentInputLabel><h3>Try a connected reading</h3>
+    <StudentInputLabel className="mono notebook-label">YOUR NOTES</StudentInputLabel><h3>Plan and write your paragraph</h3>
     {example.firstReading && <div><h4>Your first reading</h4><p style={{ whiteSpace: "pre-wrap" }}>{firstReading || "You have not written a first reading yet. You can return to the opening section at any time."}</p></div>}
     {fields.map(field => <label className="field" key={field.key} htmlFor={`literary-${field.key}`}>{field.label}<span className="hint" id={`literary-${field.key}-hint`}>{field.hint}</span><textarea id={`literary-${field.key}`} aria-describedby={`literary-${field.key}-hint`} rows={field.key === "analysis" ? 6 : 3} maxLength={6000} value={values[field.key]} onChange={event => setValues(previous => ({ ...previous, [field.key]: event.target.value }))} /></label>)}
     <p className="hint">This exercise does not send writing to AI.</p>

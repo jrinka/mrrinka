@@ -5,11 +5,11 @@ export const rubbishExample: LiteraryReading = {
   "author": "Shoji Yamasaki, as told to Annalise Smith",
   "question": "How does the author use stylistic features to shape meaning in the text?",
   "questionCredit": "Supplied guiding question · classroom Paper 1",
-  "context": "A first-person profile from The Guardian’s Experience series, August 7, 2026. The printed article describes Yamasaki’s TikTok duets.",
+  "context": "A first-person profile from The Guardian’s Experience series, August 7, 2026. Yamasaki describes the TikTok duets he makes with moving litter.",
   "wholeLabel": "Whole profile",
   "image": {
     "url": "/examples/rubbish-layout.webp",
-    "alt": "The opening of the Experience feature pairs a portrait of Yamasaki in a yellow costume with his first-person headline and an italic pull quote listing discarded objects.",
+    "alt": "Above the first-person headline, a portrait shows Yamasaki in a yellow costume. A quote in italics lists things he has dressed up as.",
     "width": 963,
     "height": 929
   },
@@ -19,7 +19,7 @@ export const rubbishExample: LiteraryReading = {
       "url": "https://www.theguardian.com/lifeandstyle/2026/aug/07/experience-i-dress-up-as-rubbish"
     }
   ],
-  "credit": "Account by Shoji Yamasaki as told to Annalise Smith. Portrait by Amanda Hakan/The Guardian. The transcript follows the classroom edition and retains its pull quote. The layout detail comes from its first page. ChatGPT assisted in drafting the teaching commentary and model paragraph using the classroom text and teacher marking notes.",
+  "credit": "Shoji Yamasaki’s account, as told to Annalise Smith. Portrait by Amanda Hakan/The Guardian. The transcript includes the pull quote, and the layout is from the first page of the classroom edition. ChatGPT helped draft the commentary and model paragraph from the text and the teacher’s marking notes.",
   "passages": [
     {
       "title": "Portrait, headline, and first duet",
@@ -77,12 +77,12 @@ export const rubbishExample: LiteraryReading = {
       "passage": 1
     },
     "reconstruct-the-work-behind-fifteen-seconds": {
-      "label": "The work behind fifteen seconds",
+      "label": "The work behind a 15-second clip",
       "phase": "Analyse",
       "passage": 2
     },
     "follow-the-appeal-from-the-screen-to-the-street": {
-      "label": "The closing invitation",
+      "label": "What he hopes viewers will do",
       "phase": "Analyse",
       "passage": 3
     },
@@ -92,38 +92,38 @@ export const rubbishExample: LiteraryReading = {
       "passage": null
     },
     "practice-and-transfer": {
-      "label": "Practice and transfer",
+      "label": "Write and revise a paragraph",
       "phase": "Write",
       "passage": null
     }
   },
   "firstReading": {
-    "prompt": "When does the profile first ask you to look at a piece of litter the way a dancer would? Choose a word that made the change apparent.",
-    "model": "I first saw the litter as something the wind pushes around. When Yamasaki calls it his choreographer, its movements become instructions. I started looking for gestures he could copy.",
-    "complication": "Attention has several possible outcomes. A viewer can admire his balancing act or laugh at a costume and still miss his request to pick up litter."
+    "prompt": "Which word first helps you see the litter the way Yamasaki sees it? What movement can you picture?",
+    "model": "At first I pictured the wind pushing a bag around. When Yamasaki calls the trash his choreographer, I start watching the bag for steps he could copy.",
+    "complication": "A viewer might admire his balance, laugh at the costume, or notice only his bare feet. Can the view count tell him whether anyone picked up litter?"
   },
   "fields": [
     {
       "key": "contrast",
-      "label": "Your claim about attention",
-      "hint": "What changes between the early description of the litter and the closing invitation?"
+      "label": "Your claim about what people notice",
+      "hint": "What does Yamasaki see on a walk, and what does he hope a passerby will see?"
     },
     {
       "key": "evidence",
-      "label": "Two moments from the profile",
-      "hint": "Select a detail showing what Yamasaki sees and a detail showing what he hopes a reader might do."
+      "label": "Two details from the profile",
+      "hint": "Choose a word about the litter’s movement and a phrase from the closing appeal."
     },
     {
       "key": "analysis",
       "label": "Your analytical paragraph",
-      "hint": "Trace how the language transfers the act of noticing from the dancer to the reader."
+      "hint": "Explain what he hopes people will do. How sure does “maybe” make him sound?"
     }
   ],
   "checks": [
-    "Have I acknowledged Yamasaki’s voice and the as-told-to credit accurately?",
-    "Have I kept my evidence in the article, its portrait, or its pull quote?",
-    "Can the reader picture the movement or action I discuss?",
-    "Does my interpretation account for the modest scale of his final hope?"
+    "Have I made clear whose words I’m quoting and who helped shape the article?",
+    "Does my evidence come from the article, its portrait, or its pull quote?",
+    "Can a reader picture the movement I describe?",
+    "Have I explained why Yamasaki says “maybe” at the end?"
   ],
   "filename": "rubbish-analysis-notes"
 };

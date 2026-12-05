@@ -53,7 +53,7 @@ export default function TextTypeGuide({ body, itemId, href, showExample, example
     </nav>
     {showExample && worked ? <>
       <div className="text-type-view-heading"><span className="mono">WORKED EXAMPLE {isAdditional ? availableExamples.findIndex(option => option.key === additional?.key) + 2 : 1}</span><h2>{isAdditional ? additional?.title : title}</h2></div>
-      <p className="hint">This walkthrough develops one supported reading. A different interpretation can work if it explains the text’s details and addresses evidence that complicates it.</p>
+      <p className="hint">This example offers one reading. If you see it differently, show which details support your view and explain any that seem to challenge it.</p>
       {reading ? (
         <LiteraryReadingGuide key={readingHref} body={worked} href={href} exampleHref={readingHref} example={reading} />
       ) : kind === "advertorial" ? (

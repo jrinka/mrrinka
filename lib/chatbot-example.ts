@@ -5,7 +5,7 @@ export const chatbotExample: LiteraryReading = {
   "author": "Karen L Fingerman and Ryan Moore",
   "question": "How does the author use stylistic features to shape meaning in the text?",
   "questionCredit": "Supplied guiding question · classroom Paper 1",
-  "context": "An extract from The Bonds Across the Lifespan in Psychology Today, November 2, 2026. The two bracketed ellipses mark passages omitted from the classroom edition.",
+  "context": "From the Psychology Today column The Bonds Across the Lifespan, November 2, 2026. Each […] marks a passage left out of the classroom extract.",
   "wholeLabel": "Whole extract",
   "sources": [
     {
@@ -13,7 +13,7 @@ export const chatbotExample: LiteraryReading = {
       "url": "https://www.psychologytoday.com/us/blog/the-bonds-across-the-lifespan/202611/what-if-a-chatbot-really-could-be-a-friend"
     }
   ],
-  "credit": "Text by Karen L Fingerman, co-authored with Ryan Moore, and reviewed by Michelle Quirk. The transcript follows the supplied classroom extract, including its headings, list, and two omissions. ChatGPT assisted in drafting the teaching commentary and model paragraph using the classroom text and teacher marking notes.",
+  "credit": "Text by Karen L Fingerman and Ryan Moore. Reviewed by Michelle Quirk. The transcript follows the classroom extract. ChatGPT helped draft the commentary and model paragraph from the text and the teacher’s marking notes.",
   "passages": [
     {
       "title": "Headline and label maker",
@@ -87,12 +87,12 @@ export const chatbotExample: LiteraryReading = {
       "passage": 0
     },
     "follow-the-early-qualification": {
-      "label": "The early caveat",
+      "label": "Why the warning comes early",
       "phase": "Analyse",
       "passage": 1
     },
     "trace-the-shift-from-telephone-to-chatbot": {
-      "label": "Social roles and the telephone",
+      "label": "Who answers the phone?",
       "phase": "Analyse",
       "passage": 2
     },
@@ -107,7 +107,7 @@ export const chatbotExample: LiteraryReading = {
       "passage": 4
     },
     "return-to-a-household-tool": {
-      "label": "The closing dishwasher",
+      "label": "The dishwasher and the skillet",
       "phase": "Analyse",
       "passage": 5
     },
@@ -117,38 +117,38 @@ export const chatbotExample: LiteraryReading = {
       "passage": null
     },
     "practice-and-transfer": {
-      "label": "Practice and transfer",
+      "label": "Write and revise a paragraph",
       "phase": "Write",
       "passage": null
     }
   },
   "firstReading": {
-    "prompt": "What role does the headline lead you to imagine? Find a later example that narrows what the writers mean by a useful social role.",
-    "model": "The headline made me wonder whether the writers would count a chatbot as a friend. In the example about an angry message, the meaningful relationship is still the one with a colleague. The chatbot helps prepare the reply.",
-    "complication": "The same readiness to agree that makes a chatbot easy to vent to can deprive the user of a helpful objection. The benefits and risks partly come from the same feature."
+    "prompt": "What kind of friend does the headline make you imagine? Which example helped you decide what the writers mean?",
+    "model": "I wondered whether the writers saw a chatbot as a friend. In the workplace example, the chatbot helps someone rethink an angry message. The conversation that matters is still the one with the colleague.",
+    "complication": "It can feel good to vent to someone who always agrees. But who will tell the user if they’ve been unfair to the colleague?"
   },
   "fields": [
     {
       "key": "contrast",
       "label": "Your claim about a benefit and its limit",
-      "hint": "Which appealing feature becomes more complicated when you reach the risks section?"
+      "hint": "When could a chatbot’s willingness to agree help someone? When could it cause trouble?"
     },
     {
       "key": "evidence",
-      "label": "A pair of details",
-      "hint": "Choose an example from the benefits list and wording from the later discussion of affirmation."
+      "label": "Evidence from the benefits and risks",
+      "hint": "Pair a detail from the bulleted list with a phrase about constant agreement."
     },
     {
       "key": "analysis",
       "label": "Your analytical paragraph",
-      "hint": "Explain how the second passage changes the value you place on the first."
+      "hint": "Explain how the warning changes what readers might think of the earlier example."
     }
   ],
   "checks": [
-    "Have I distinguished the question in the headline from the position the writers finally take?",
-    "Have I unpacked the actual comparison or wording I cite?",
-    "Have I connected a specific benefit to a particular limit?",
-    "Am I analyzing what the column claims and how it presents its reasons?"
+    "Have I explained how the writers answer the headline’s question?",
+    "Have I shown how a word or a comparison helps them make that point?",
+    "Have I linked one benefit to a risk that comes from the same feature?",
+    "Which sentence in my paragraph could only be about this column?"
   ],
   "filename": "chatbot-analysis-notes"
 };

@@ -5,7 +5,7 @@ export const halloweenCandyExample: LiteraryReading = {
   "author": "Erin Parks",
   "question": "How does the author use stylistic features to shape meaning in the text?",
   "questionCredit": "Supplied guiding question · classroom Paper 1",
-  "context": "A parenting advice post from Erin Parks’s Hungry Minds column in Psychology Today, updated October 23, 2026.",
+  "context": "A parenting advice post from Hungry Minds, Erin Parks’s column in Psychology Today. Updated October 23, 2026.",
   "wholeLabel": "Whole post",
   "sources": [
     {
@@ -13,7 +13,7 @@ export const halloweenCandyExample: LiteraryReading = {
       "url": "https://www.psychologytoday.com/us/blog/hungry-minds/202610/why-you-should-eat-halloween-candy-with-your-kids"
     }
   ],
-  "credit": "Text by Erin Parks, reviewed by Tyler Woods. The transcript follows the classroom edition and retains the original headings and examples of quoted speech. ChatGPT assisted in drafting the teaching commentary and model paragraph using the classroom text and teacher marking notes.",
+  "credit": "Text by Erin Parks. Reviewed by Tyler Woods. The transcript follows the classroom edition, including its headings and quoted remarks. ChatGPT helped draft the commentary and model paragraph from the text and the teacher’s marking notes.",
   "passages": [
     {
       "title": "The title and the parents’ question",
@@ -75,22 +75,22 @@ export const halloweenCandyExample: LiteraryReading = {
       "passage": null
     },
     "identify-the-adult-in-the-headline": {
-      "label": "The adult in the headline",
+      "label": "The word “with” in the headline",
       "phase": "Analyse",
       "passage": 0
     },
     "follow-the-judgment-from-food-to-person": {
-      "label": "From food to person",
+      "label": "Who is being called “bad”?",
       "phase": "Analyse",
       "passage": 1
     },
     "listen-to-the-examples-of-parental-self-talk": {
-      "label": "The quoted self-talk",
+      "label": "What a child might overhear",
       "phase": "Analyse",
       "passage": 2
     },
     "compare-the-instructions-before-and-after-the-turn": {
-      "label": "From prohibition to participation",
+      "label": "From rules to games",
       "phase": "Analyse",
       "passage": 3
     },
@@ -110,38 +110,38 @@ export const halloweenCandyExample: LiteraryReading = {
       "passage": null
     },
     "practice-and-transfer": {
-      "label": "Practice and transfer",
+      "label": "Write and revise a paragraph",
       "phase": "Write",
       "passage": null
     }
   },
   "firstReading": {
-    "prompt": "What might a parent expect this post to help them manage? Identify the point where Parks turns that expectation back on the adult.",
-    "model": "I expected instructions about handling a child’s haul. In the example about feeling bad after eating candy, the person the parent is judging is the parent. A child could learn that judgment just by overhearing it.",
-    "complication": "Parks asks parents to model enjoyment even if their own relationship with food is still difficult. Her advice depends on what children see and hear, rather than on an adult already feeling completely at ease."
+    "prompt": "What advice would you expect a parent to find here? Which word or example first asks the adult to change something they do?",
+    "model": "I expected rules for handling a child’s candy. Then a parent says “I was so bad last night.” A child could hear that and learn to feel guilty about eating candy, even if no one told the child what to eat.",
+    "complication": "Parks knows a parent might still feel uneasy about food. What could a child learn just by seeing that parent join the game?"
   },
   "fields": [
     {
       "key": "contrast",
       "label": "Your claim about the parent’s role",
-      "hint": "How does Parks change what an adult reader understands as setting an example?"
+      "hint": "What can a child learn from what a parent says or does around candy?"
     },
     {
       "key": "evidence",
-      "label": "Two details from different sections",
-      "hint": "Pair a quoted remark about guilt with a later imperative, question, or family detail."
+      "label": "Evidence from two sections",
+      "hint": "Pair a remark about guilt with a later command, question, or detail from Parks’s home."
     },
     {
       "key": "analysis",
       "label": "Your analytical paragraph",
-      "hint": "Explain how the later passage offers a different scene for a child to witness."
+      "hint": "Compare what a child could hear or see in those two moments."
     }
   ],
   "checks": [
-    "Have I identified the adult who is being addressed?",
-    "Does my paragraph explain how a judgment about food becomes a judgment about the speaker?",
-    "Have I discussed the wording or structure that gives the advice its force?",
-    "Have I kept a household anecdote distinct from evidence about all families?"
+    "Have I identified who the word “you” addresses?",
+    "Have I shown how “bad” comes to describe a person?",
+    "Have I explained how a command, question, or pause changes the way the advice sounds?",
+    "Have I made clear what Parks’s family story can show about her own home?"
   ],
   "filename": "halloween-candy-analysis-notes"
 };
