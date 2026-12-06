@@ -10,6 +10,11 @@ const legacySectionIds: Record<string, string> = {
   "what-does-with-add-to-the-headline": "identify-the-adult-in-the-headline",
   "compare-the-verbs-in-the-headings": "compare-the-instructions-before-and-after-the-turn",
   "what-can-one-family-story-show": "test-the-reach-of-a-family-anecdote",
+  "why-is-mrs-morland-s-good-health-a-surprise": "what-is-wrong-with-having-healthy-parents",
+  "why-call-catherine-s-abilities-extraordinary": "test-the-verdict-on-catherine-s-lessons",
+  "compare-profligacy-with-what-catherine-does": "read-the-last-judgment-against-the-last-image",
+  "how-does-the-wind-slow-the-walkers": "compare-the-wind-s-actions-with-the-walkers-reactions",
+  "what-does-reasonable-promise": "listen-to-the-sign-s-last-word",
   "write-and-revise-a-paragraph": "practice-and-transfer"
 };
 

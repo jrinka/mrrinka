@@ -192,7 +192,7 @@ const examples: Record<string, TextTypeExample> = {
       {
         key: "northanger-abbey", marker: "Northanger Abbey",
         shortTitle: "Northanger Abbey", title: "Northanger Abbey — Jane Austen",
-        description: "Compare the narrator’s verdict on Catherine Morland with what the child actually does.",
+        description: "Why would playing cricket make Catherine Morland seem an unlikely heroine?",
         reading: northangerAbbeyExample,
       },
       {

@@ -5,7 +5,7 @@ export const theStreetExample: LiteraryReading = {
   "author": "Ann Petry",
   "question": "How does Petry use setting to convey Lutie’s experience in this extract?",
   "questionCredit": "Classroom Paper 1 guiding question",
-  "context": "In the opening of the novel, Lutie Johnson stops on 116th Street to read a sign advertising rooms.",
+  "context": "At the start of the novel, Lutie Johnson stops on 116th Street to read a rental sign.",
   "wholeLabel": "Whole extract",
   "sources": [
     {
@@ -13,7 +13,7 @@ export const theStreetExample: LiteraryReading = {
       "url": "/examples/the-street-passage.pdf"
     }
   ],
-  "credit": "Ann Petry, The Street (1946), opening extract. The transcript follows the classroom passage and retains its six paragraphs. ChatGPT helped draft the commentary and model paragraph from the passage and the teacher’s marking notes.",
+  "credit": "Ann Petry, The Street (1946). The six paragraphs come from the classroom exam. ChatGPT helped draft the commentary and model paragraph using the passage and the teacher’s marking notes.",
   "passages": [
     {
       "title": "The wind and the scraps along the curb",
@@ -59,7 +59,7 @@ export const theStreetExample: LiteraryReading = {
       "passage": 0
     },
     "compare-the-wind-s-actions-with-the-walkers-reactions": {
-      "label": "How the walkers respond",
+      "label": "How the wind slows people down",
       "phase": "Analyse",
       "passage": 1
     },
@@ -74,7 +74,7 @@ export const theStreetExample: LiteraryReading = {
       "passage": 3
     },
     "listen-to-the-sign-s-last-word": {
-      "label": "The sign’s last word",
+      "label": "What “Reasonable” promises",
       "phase": "Analyse",
       "passage": 4
     },
@@ -90,32 +90,32 @@ export const theStreetExample: LiteraryReading = {
     }
   },
   "firstReading": {
-    "prompt": "When did the wind first seem to interfere with a choice Lutie needed to make? Which words made that clear?",
-    "model": "I noticed the wind at her neck, but I only understood why she stayed outside when she tried to read the number of rooms. Missing a word could change whether she even went inside to ask about the apartment.",
-    "complication": "Lutie does get the information she needs. How does the sign’s blood-colored stain affect the relief of finding out there are three rooms?"
+    "prompt": "Finish this thought in your own words. “The wind makes it hard for Lutie to …” Which detail shows why that matters to her?",
+    "model": "I could picture Lutie blinking while the sign swung away. She keeps trying to read it because she’ll only go inside if the apartment has three rooms.",
+    "complication": "The sign also has a rust stain “like blood.” Does that change how hopeful the ending sounds to you?"
   },
   "fields": [
     {
       "key": "contrast",
       "label": "Your claim about the sign",
-      "hint": "Does the last word sound reassuring, doubtful, or a bit of both to you? Why?"
+      "hint": "What do you think the ad means by “Reasonable”? How much do you trust it?"
     },
     {
       "key": "evidence",
-      "label": "Evidence from two moments",
-      "hint": "Pair a few words from the sign with an earlier detail about what Lutie feels or sees."
+      "label": "Evidence from the ad and the street",
+      "hint": "Choose a few words from the sign and one earlier detail about the wind or the rust."
     },
     {
       "key": "analysis",
-      "label": "Your analytical paragraph",
-      "hint": "Explain how the earlier detail changes what the sign’s offer means to Lutie or to the reader."
+      "label": "Your paragraph",
+      "hint": "Explain how that earlier detail changes the way the ad sounds to you."
     }
   ],
   "checks": [
-    "Have I named something the weather makes Lutie do?",
-    "Have I explained how a verb, sentence, or shift in viewpoint creates that effect?",
-    "Have I connected a physical detail to the decision about the apartment?",
-    "Does my ending distinguish reading the sign from getting the rooms?"
+    "Have I explained why the number of rooms matters to Lutie?",
+    "Have I shown how the weather affects something she does?",
+    "Have I explained how a word or sentence from the passage supports my reading of the ad?",
+    "Can my reader tell what Lutie knows and what she still has to find out?"
   ],
   "filename": "the-street-analysis-notes"
 };

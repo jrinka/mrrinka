@@ -5,7 +5,7 @@ export const northangerAbbeyExample: LiteraryReading = {
   "author": "Jane Austen",
   "question": "How does Austen present the character of Catherine Morland in this extract?",
   "questionCredit": "Classroom Paper 1 guiding question",
-  "context": "The opening of Chapter 1 introduces Catherine as a child. Austen writes this extract as one continuous paragraph. In the walkthrough, Follow the reading shows the sentences discussed in each step.",
+  "context": "Austen introduces Catherine Morland as a child in one long paragraph. In the walkthrough, choose “Follow the reading” to see the sentences for each step.",
   "wholeLabel": "Whole extract",
   "singleParagraph": true,
   "sources": [
@@ -14,7 +14,7 @@ export const northangerAbbeyExample: LiteraryReading = {
       "url": "/examples/northanger-abbey-passage.pdf"
     }
   ],
-  "credit": "Jane Austen, Northanger Abbey (1818), Chapter 1. The transcript and glossary follow the classroom passage. ChatGPT helped draft the commentary and model paragraph from the passage and the teacher’s marking notes.",
+  "credit": "Jane Austen, Northanger Abbey (1818), Chapter 1. The passage and glossary come from the classroom exam. ChatGPT helped draft the commentary and model paragraph using the passage and the teacher’s marking notes.",
   "footnotes": "“livings” means paid positions held by clergymen. A “spinnet” is a small keyboard instrument similar to a harpsichord. “Profligacy” means immoral or reckless behavior.",
   "passages": [
     {
@@ -49,7 +49,7 @@ export const northangerAbbeyExample: LiteraryReading = {
       "passage": null
     },
     "what-is-wrong-with-having-healthy-parents": {
-      "label": "A heroine’s family",
+      "label": "Catherine’s parents",
       "phase": "Analyse",
       "passage": 0
     },
@@ -59,12 +59,12 @@ export const northangerAbbeyExample: LiteraryReading = {
       "passage": 1
     },
     "test-the-verdict-on-catherine-s-lessons": {
-      "label": "Catherine’s lessons",
+      "label": "What Catherine learns",
       "phase": "Analyse",
       "passage": 2
     },
     "read-the-last-judgment-against-the-last-image": {
-      "label": "The final judgment and the green slope",
+      "label": "Catherine and the younger children",
       "phase": "Analyse",
       "passage": 3
     },
@@ -80,32 +80,32 @@ export const northangerAbbeyExample: LiteraryReading = {
     }
   },
   "firstReading": {
-    "prompt": "Which detail first made you question the narrator’s verdict on Catherine? What would you have called the same behavior?",
-    "model": "I started to doubt the narrator when watering a rosebush counted as heroic. If I just saw a girl playing cricket, I’d probably call her energetic. The word “heroic” made me wonder who decided which games a heroine ought to play.",
-    "complication": "Catherine picks the flowers she’s been told to leave alone. Does that make you like her more, like her less, or understand the narrator’s amusement a little better?"
+    "prompt": "Choose one thing Catherine does. How does the narrator describe it? What word would you use?",
+    "model": "I thought Catherine sounded energetic when she chose cricket. The narrator calls watering a rosebush “more heroic.” That made me wonder why watering a plant would make her a better heroine.",
+    "complication": "Catherine also picks flowers she’s been told to leave alone. Does that change the word you’d use to describe her? Why?"
   },
   "fields": [
     {
       "key": "contrast",
       "label": "Your claim about Catherine",
-      "hint": "What does the last image help you see that the narrator’s opening verdict leaves out?"
+      "hint": "How do you see Catherine after reading the last few sentences?"
     },
     {
       "key": "evidence",
       "label": "Two details to compare",
-      "hint": "Pair a word the narrator uses to judge Catherine with something Catherine actually does."
+      "hint": "Choose a word the narrator uses to judge Catherine and something she does near the end."
     },
     {
       "key": "analysis",
-      "label": "Your analytical paragraph",
-      "hint": "Explain what the gap between the judgment and the action suggests about Catherine."
+      "label": "Your paragraph",
+      "hint": "Explain why the narrator’s word seems fair or too harsh when you look at Catherine’s behavior."
     }
   ],
   "checks": [
-    "Have I distinguished what Catherine does from what the narrator calls it?",
-    "Have I explained why a particular word sounds exaggerated in this situation?",
-    "Does my reading leave room for both Catherine’s faults and the narrator’s affection?",
-    "Does my final sentence answer the question about Catherine’s character?"
+    "Have I shown what Catherine does and how the narrator describes it?",
+    "Have I explained why one word sounds exaggerated here?",
+    "Have I considered a detail that might make someone judge Catherine differently?",
+    "Does my last sentence explain how Austen presents Catherine?"
   ],
   "filename": "northanger-abbey-analysis-notes"
 };
