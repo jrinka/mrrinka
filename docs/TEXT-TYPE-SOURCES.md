@@ -81,6 +81,12 @@ The Advertisement usability pass pairs each reading section with an appropriate 
 - `public/examples/moon-tiger-page-2.png` and `moon-tiger-page-3.png` preserve printed layout, emphasis and footnotes. `lib/prose-example.ts` retains wording, paragraphs and italic emphasis in four explicitly editorial reading groups across the three perspectives. Footnotes are given separately; typography is normalised. Rights remain with their holders; no open-licence claim.
 - Commentary distinguishes third-person narration from changing focalisation, overlapping accounts from repeated events, deliberate obstruction from proven intent to injure, and dialogue claims from narrated actions. All analysis, model writing and practice are original teaching material; the guiding question is labelled as supplied.
 
+## Prose fiction: Northanger Abbey and The Street
+
+The November 11, 2026 classroom Paper 1.3 paired the opening of Jane Austen’s *Northanger Abbey* (1818), Chapter 1, with the opening of Ann Petry’s *The Street* (1946). The two individual student passage sheets are linked in their respective readers. They supply the wording, guiding questions, and Austen glossary. The companion teacher marking notes informed the original analysis and model paragraphs.
+
+Austen’s extract is one paragraph across two printed pages. The four reading selections are spans within that paragraph. Petry’s six printed paragraphs appear in five selections, with the first two paragraphs shown together. The prose fiction overview and *Moon Tiger* retain their original routes.
+
 ## Poetry: expanded Up-Hill reading
 
 - Existing poem and stable Poetry ID are retained. `lib/poetry-example.ts` imports the same stanza data used by the Paper 1 companion from `lib/literature-example.ts`; no second transcript is maintained.

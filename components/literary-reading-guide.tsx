@@ -28,6 +28,7 @@ export default function LiteraryReadingGuide({ body, href, example, exampleHref 
   const sourceRef = useRef<HTMLElement>(null);
   const active = sections[activeIndex] ?? sections[0];
   const note = active ? reading[active.id] : undefined;
+  const focusedPassage = textOnly || wholeSource ? null : note?.passage;
   const labelFor = (index: number) => reading[sections[index]?.id]?.label ?? sections[index]?.title;
 
   useEffect(() => {
@@ -91,7 +92,15 @@ export default function LiteraryReadingGuide({ body, href, example, exampleHref 
         </div>
         {example.image && <details className={styles.sourceLayout}><summary>See original page layout</summary><figure><Image src={example.image.url} width={example.image.width} height={example.image.height} alt={example.image.alt} unoptimized /><figcaption>{example.credit}</figcaption></figure></details>}
         <div className={styles.transcript}>
-          {example.passages.map((passage, index) => <section className={styles.passage} key={passage.title} hidden={!textOnly && !wholeSource && note?.passage != null && note.passage !== index}>
+          {example.singleParagraph ? (
+            <p className={styles.speech}>
+              {example.passages.map((passage, index) => (
+                <span key={passage.title} className={styles.inlinePassage} hidden={focusedPassage != null && focusedPassage !== index}>
+                  {(index > 0 ? " " : "") + passage.paragraphs.join(" ")}
+                </span>
+              ))}
+            </p>
+          ) : example.passages.map((passage, index) => <section className={styles.passage} key={passage.title} hidden={focusedPassage != null && focusedPassage !== index}>
             {passage.sourceHeading && <h3 className={styles.sourceHeading}>{passage.title}</h3>}
             {example.poem ? <p className={styles.poemStanza}>{passage.paragraphs.map((line, i) => <span className={example.poemAlternatingIndent && i % 2 ? styles.poemAnswer : styles.poemLine} key={i}><span className={styles.lineNumber} aria-hidden="true">{example.passages.slice(0, index).reduce((count, previous) => count + previous.paragraphs.length, 0) + i + 1}</span>{line}</span>)}</p> : passage.paragraphs.map((paragraph, i) => <ReactMarkdown key={i} components={{ p: ({ children }) => <p className={styles.speech}>{children}</p> }}>{paragraph}</ReactMarkdown>)}
           </section>)}

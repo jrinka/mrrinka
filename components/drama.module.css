@@ -36,6 +36,7 @@
 @media print {
   .readingMode { display:none; }
   .reader .passage[hidden] { display:contents; }
+  .reader .inlinePassage[hidden] { display:inline; }
   .reader[data-text-only="true"] :global(.advertisement-analysis),
   .reader[data-text-only="true"] :global(.advertisement-reading-route) { display:none !important; }
 }

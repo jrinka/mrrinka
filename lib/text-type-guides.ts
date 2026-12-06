@@ -9,6 +9,7 @@ import { dumplingsExample } from "./dumplings-example";
 import { halloweenCandyExample } from "./halloween-candy-example";
 import { letterExample } from "./letter-example";
 import { microdramasExample } from "./microdramas-example";
+import { northangerAbbeyExample } from "./northanger-abbey-example";
 import { opinionExample } from "./opinion-example";
 import { paperweightExample } from "./paperweight-example";
 import { podcastExample } from "./podcast-example";
@@ -16,6 +17,7 @@ import { poetryExample } from "./poetry-example";
 import { proseExample } from "./prose-example";
 import { rubbishExample } from "./rubbish-example";
 import { speechExample } from "./speech-example";
+import { theStreetExample } from "./the-street-example";
 
 export const textTypeGuideIds = {
   advertorial: "ccb7ce91-2ed6-4114-9626-e51733d172c0",
@@ -186,6 +188,20 @@ const examples: Record<string, TextTypeExample> = {
     shortTitle: "Moon Tiger",
     courseId: "literature", kind: "prose", title: "Moon Tiger — Penelope Lively",
     description: "Follow a childhood accident through three perspectives and examine how each changes our understanding of rivalry and blame.",
+    additional: [
+      {
+        key: "northanger-abbey", marker: "Northanger Abbey",
+        shortTitle: "Northanger Abbey", title: "Northanger Abbey — Jane Austen",
+        description: "Compare the narrator’s verdict on Catherine Morland with what the child actually does.",
+        reading: northangerAbbeyExample,
+      },
+      {
+        key: "the-street", marker: "The Street",
+        shortTitle: "The Street", title: "The Street — Ann Petry",
+        description: "Follow the wind along 116th Street as Lutie Johnson tries to read a rental sign.",
+        reading: theStreetExample,
+      },
+    ],
   },
   [textTypeGuideIds.nonfiction]: {
     shortTitle: "The Gastronomical Me",
