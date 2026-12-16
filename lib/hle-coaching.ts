@@ -47,7 +47,7 @@ export async function hleFeedback(input: WorkshopRequest, ask: typeof askModel =
   };
   // One substantive pass. Only malformed JSON gets a second attempt.
   const courseGuidance = input.course === "language-literature"
-    ? "For Language & Literature, follow the student's chosen medium. For short non-literary texts, look for a pattern across texts from one studied body of work with shared authorship. A precise description of framing, layout, sound, or editing can be evidence. Never require dialogue or quotations from a photograph. For a literary work, follow the literary form. The essay investigates one choice of material, not an IO pairing."
+    ? "For Language & Literature, follow the student's chosen medium. For short non-literary texts, look for a pattern across texts from one studied body of work with the same text type and shared authorship. A precise description of framing, layout, sound, or editing can be evidence. Never require dialogue or quotations from a photograph. For a literary work, follow the literary form. The essay investigates one choice of material, not an IO pairing."
     : "For Literature, focus on one studied literary work and how its form shapes meaning. With a collection of short texts, consider how the inquiry develops across the collection.";
   const system = `${hleCoachingPrompt}\n${courseGuidance}\nJSON schema: ${JSON.stringify(z.toJSONSchema(hleReplySchema))}`;
   try {

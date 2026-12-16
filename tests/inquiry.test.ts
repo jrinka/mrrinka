@@ -88,7 +88,7 @@ test("HLE coaching follows the selected course and accepts visual or audio evide
     });
     if (course === "language-literature") {
       assert.match(prompt, /framing, layout, sound, or editing/);
-      assert.match(prompt, /shared authorship/);
+      assert.match(prompt, /same text type and shared authorship/);
     } else {
       assert.match(prompt, /one studied literary work/);
       assert.doesNotMatch(prompt, /shared authorship/);

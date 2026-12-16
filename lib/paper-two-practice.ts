@@ -7,12 +7,12 @@ export type PaperTwoQuestion = {
 };
 export const paperTwoQuestions = bank as PaperTwoQuestion[];
 export const questionPools: { id: QuestionPool; label: string }[] = [
-  { id: "recent", label: "Recent questions · 2023–2025" },
-  { id: "general", label: "Earlier questions · General" },
-  { id: "drama", label: "Earlier questions · Drama" },
-  { id: "poetry", label: "Earlier questions · Poetry" },
-  { id: "fiction", label: "Earlier questions · Prose fiction" },
-  { id: "nonfiction", label: "Earlier questions · Prose non-fiction" },
+  { id: "recent", label: "Recent · 2023–2025" },
+  { id: "general", label: "Earlier · General" },
+  { id: "drama", label: "Earlier · Drama" },
+  { id: "poetry", label: "Earlier · Poetry" },
+  { id: "fiction", label: "Earlier · Prose fiction" },
+  { id: "nonfiction", label: "Earlier · Nonfiction" },
 ];
 export function questionSource(question: PaperTwoQuestion) {
   const source = question.sources[0];
