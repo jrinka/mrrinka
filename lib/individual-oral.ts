@@ -1,10 +1,12 @@
 export type IOCourse = "language-literature" | "literature";
-export type IOOrder = "extract-first" | "whole-first" | "extract-whole-whole-extract";
-export const ioOrders: { id: IOOrder; title: string }[] = [
-  { id: "extract-first", title: "Extract first for both selections" },
-  { id: "whole-first", title: "Work as a whole first for both selections" },
-  { id: "extract-whole-whole-extract", title: "Extract first / work as a whole first" },
-];
+export const ioOrders = [
+  { id: "extract-first", title: "Extract first for both", extractFirst: [true, true] },
+  { id: "whole-first", title: "Whole work first for both", extractFirst: [false, false] },
+  { id: "extract-whole-whole-extract", title: "1. Extract · 2. Whole work", extractFirst: [true, false] },
+  { id: "whole-extract-extract-whole", title: "1. Whole work · 2. Extract", extractFirst: [false, true] },
+] as const;
+export type IOOrder = typeof ioOrders[number]["id"];
+export type IOFirstSelection = 0 | 1;
 export type IOMode = "full" | "section" | "short" | "questions";
 export type IOStage = { title: string; duration: number; start: number; end: number; purpose: string };
 export const ioModes: { id: IOMode; title: string; seconds: number }[] = [
@@ -19,13 +21,16 @@ export function ioSelections(course: IOCourse) {
 export function ioWholeLabel(course: IOCourse, index: number) {
   return course === "language-literature" && index === 1 ? "body of work" : "work as a whole";
 }
-export function ioStages(course: IOCourse, order: IOOrder): IOStage[] {
-  const rows = [{ title: "Introduction", duration: 30, purpose: "Name the issue and selections; establish your analytical focus." }];
-  ioSelections(course).forEach((selection, index) => {
+export function ioStages(course: IOCourse, order: IOOrder, first: IOFirstSelection = 0): IOStage[] {
+  const rows = [{ title: "Introduction", duration: 30, purpose: "Name the issue and both selections. Explain what you will explore." }];
+  const selections = ioSelections(course);
+  const { extractFirst } = ioOrders.find(item => item.id === order)!;
+  // The order follows the speaking sequence. The label belongs to the original selection.
+  [first, 1 - first].forEach((index, position) => {
+    const selection = course === "language-literature" && index === 1 ? "Non-literary selection" : selections[index];
     const close = { title: `${selection}: extract`, duration: 135, purpose: "Explain precise choices in the extract and their relevance to the issue." };
     const wide = { title: `${selection}: ${ioWholeLabel(course, index)}`, duration: 135, purpose: "Develop the reading through specific choices beyond the extract." };
-    const extractFirst = order === "extract-first" || (order === "extract-whole-whole-extract" && index === 0);
-    rows.push(...(extractFirst ? [close, wide] : [wide, close]));
+    rows.push(...(extractFirst[position] ? [close, wide] : [wide, close]));
   });
   rows.push({ title: "Conclusion", duration: 30, purpose: "State what the analysis has established. Bring the discussion to a close." });
   let start = 0;

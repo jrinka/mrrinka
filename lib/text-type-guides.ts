@@ -1,5 +1,5 @@
 import type { LiteraryReading } from "./literary-reading";
-import type { CourseId } from "./schema";
+import type { CourseId, CourseItem } from "./schema";
 import { articleExample } from "./article-example";
 import { bayAtNiceExample } from "./bay-at-nice-example";
 import { caughtExample } from "./caught-example";
@@ -90,7 +90,7 @@ const examples: Record<string, TextTypeExample> = {
         reading: microdramasExample,
         key: "microdramas", marker: "Microdramas",
         shortTitle: "Microdramas", title: "Microdramas and binge-watching — Johnny Chan",
-        description: "Examine how familiar examples and a reinforcing sequence explain sustained viewing, while qualifications limit the claims about AI and possible solutions.",
+        description: "Why is it so easy to watch one more minute? Follow how Chan explains the habit and where he stops short of blaming AI.",
       },
       {
         key: "rubbish", marker: "I dress up as rubbish",
@@ -265,4 +265,36 @@ export function getTextTypeExample(itemId: string): TextTypeExample | undefined 
 
 export function hasTextTypeExample(courseId: CourseId, itemId: string) {
   return getTextTypeExample(itemId)?.courseId === courseId;
+}
+
+// Keep the Paper 1 directory and the guide tabs in sync with teacher-published examples.
+export function splitWorkedExamples(body: string, example: TextTypeExample) {
+  const marker = "## Worked example\n";
+  const boundary = body.indexOf(marker);
+  const overview = boundary >= 0 ? body.slice(0, boundary) : body;
+  const allWorked = boundary >= 0 ? body.slice(boundary + marker.length) : "";
+  const additionalOptions = example.additional ?? [];
+  const parts = allWorked.split(/## Additional worked example: ([^\n]+)\n/);
+  const primaryWorked = parts[0];
+  const availableExamples = additionalOptions.flatMap(option => {
+    const index = parts.findIndex((part, index) => index % 2 === 1 && part === option.marker);
+    return index >= 0 && parts[index + 1]?.trim() ? [{ ...option, body: parts[index + 1] }] : [];
+  });
+  return { overview, primaryWorked, availableExamples };
+}
+
+export function literatureExampleLinks(items: CourseItem[]) {
+  const lines = items.flatMap(item => {
+    const guide = getTextTypeExample(item.id);
+    if (!item.published || item.section !== "text-types" || guide?.courseId !== "literature") return [];
+    const { primaryWorked, availableExamples } = splitWorkedExamples(item.body, guide);
+    const href = `/courses/literature/text-types/${item.id}`;
+    const titles = [
+      ...(primaryWorked.trim() ? [`[${guide.shortTitle}](${href}?view=example)`] : []),
+      ...availableExamples.map(ex => `[${ex.shortTitle}](${href}?view=example&example=${ex.key})`),
+    ];
+    if (!titles.length) return [];
+    return [`- **[${item.title}](${href})** · ${titles.join(" · ")}`];
+  });
+  return lines.length ? "### Worked examples by literary form\n\n" + lines.join("\n") : "";
 }

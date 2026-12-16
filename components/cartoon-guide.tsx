@@ -4,6 +4,7 @@ import StudentInputLabel from "./student-input-label";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Markdown from "./markdown";
+import ReadingWorkspace, { focusReadingStep } from "./reading-workspace";
 import WorkedExampleNavigation, { NotesShortcut, openSectionMap } from "./worked-example-navigation";
 import ExportFormatSelect from "./export-format";
 import { downloadRecord, type ExportFormat } from "@/lib/practice-record";
@@ -16,7 +17,6 @@ export default function CartoonGuide({ body, href }: { body: string; href: strin
   const [activeIndex, setActiveIndex] = useState(0);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<HTMLElement>(null);
-  const headings = useRef<(HTMLHeadingElement | null)[]>([]);
   const sourceRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const active = sections[activeIndex] ?? sections[0];
@@ -42,10 +42,7 @@ export default function CartoonGuide({ body, href }: { body: string; href: strin
     sourceRef.current?.scrollTo({ top: 0 });
     const url = `${href}?view=example#${sections[index].id}`;
     if (window.location.pathname + window.location.search + window.location.hash !== url) window.history.pushState(null, "", url);
-    requestAnimationFrame(() => {
-      headings.current[index]?.focus({ preventScroll: true });
-      workspaceRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
-    });
+    focusReadingStep(workspaceRef);
   }
 
   if (!active) return <Markdown>{body}</Markdown>;
@@ -63,7 +60,7 @@ export default function CartoonGuide({ body, href }: { body: string; href: strin
       </ol></div>)}
     </nav>
     </WorkedExampleNavigation>
-    <div className="advertisement-reading-workspace" ref={workspaceRef}>
+    <ReadingWorkspace workspaceRef={workspaceRef}>
       <aside className={`advertisement-viewer ${styles.source}`} ref={sourceRef} tabIndex={0} aria-label="Cartoon source and reading notes">
         <div className="text-type-example-head"><span className="mono">SOURCE / ANDY SINGER</span><a href={example.url} target="_blank" rel="noopener noreferrer">Full-size cartoon ↗</a></div>
         <figure className={styles.figure}>
@@ -84,7 +81,7 @@ export default function CartoonGuide({ body, href }: { body: string; href: strin
           <button type="button" disabled={activeIndex === sections.length - 1} onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1) ?? "Finished"} →</button>
         </nav>
         {sections.map((section, index) => <section className="advertisement-reading-section" key={section.id} hidden={activeIndex !== index} aria-labelledby={section.id}>
-          <h2 id={section.id} tabIndex={-1} ref={element => { headings.current[index] = element; }}>{section.title}</h2>
+          <h2 id={section.id} tabIndex={-1}>{section.title}</h2>
           <Markdown>{section.body}</Markdown>
           {section.id === "practice-and-transfer" && <CartoonNotes />}
         </section>)}
@@ -93,7 +90,7 @@ export default function CartoonGuide({ body, href }: { body: string; href: strin
           {activeIndex < sections.length - 1 ? <button type="button" onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1)} →</button> : <button type="button" onClick={() => goTo(0)}>Return to the whole reading ↗</button>}
         </nav>
       </div>
-    </div>
+    </ReadingWorkspace>
     <dialog ref={dialogRef} className={`advertisement-source-dialog ${styles.dialog}`} aria-labelledby="cartoon-source-title" onClick={event => { if (event.target === dialogRef.current) dialogRef.current?.close(); }}>
       <div className="advertisement-dialog-heading"><h2 id="cartoon-source-title">The History of Technology — Andy Singer</h2><button type="button" autoFocus onClick={() => dialogRef.current?.close()}>Close ×</button></div>
       <figure className={styles.figure}><Image src={example.image} alt={example.imageAlt} width={890} height={1142} unoptimized /><figcaption>{example.imageCredit} <a href={example.url} target="_blank" rel="noopener noreferrer">Full-size cartoon ↗</a></figcaption></figure>

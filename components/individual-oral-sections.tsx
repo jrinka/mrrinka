@@ -25,7 +25,10 @@ export default function IOSectionControls() {
       if (!target || !root?.contains(target)) return;
       const details = target.closest<HTMLDetailsElement>("details") ?? target.querySelector<HTMLDetailsElement>("details[data-io-section]") ?? target.parentElement?.querySelector<HTMLDetailsElement>("details[data-io-section]");
       if (details) details.open = true;
-      if (scroll) target.scrollIntoView({ block: "start" });
+      if (scroll) {
+        if (target.id === "personal-preparation-tools") target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+      }
     }
     const onHash = () => reveal(window.location.hash, true);
     const onClick = (event: Event) => {

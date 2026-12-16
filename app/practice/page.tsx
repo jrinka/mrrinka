@@ -45,14 +45,25 @@ export default function PracticePage() {
         <div className="global-page-head">
           <span className="mono">READ / WRITE / REVISE</span>
           <h1>Practice</h1>
-          <p className="practice-routine-links">Working with a text from class? <Link href={classPassageHref}>Read a passage</Link> or <Link href={paragraphCheckHref}>check a paragraph you’ve written</Link>.</p>
+          <nav className="practice-quick-links" aria-label="Practice shortcuts">
+            <Link href="/practice/passages">Practice a passage</Link>
+            {paperTwo && <Link href={`${paperTwo.href}#practice`} scroll={false}>Draw a Paper 2 question</Link>}
+            {orals.length > 0 && <details>
+              <summary>Rehearse my IO</summary>
+              {orals.map(oral => <Link key={oral.href} href={`${oral.href}#personal-preparation-tools`} aria-label={`Rehearse my IO in ${oral.courseName}`}>{oral.courseName}</Link>)}
+            </details>}
+          </nav>
+          <p className="practice-routine-links">Working with a text from class? <Link href={classPassageHref}>Analyze a passage</Link> or <Link href={paragraphCheckHref}>check your paragraph</Link>.</p>
         </div>
         <GuidePlate kind="practice" />
       </div>
       {featured.map(activity => (
         <Link className="practice-feature" href={activity.href} key={activity.href}>
-          <span className="practice-feature-index mono">{activity.label}</span>
-          <span><strong>{activity.title}</strong><small>{activity.description}</small></span>
+          <span>
+            <span className="practice-feature-index mono">{activity.label}</span>
+            <strong>{activity.title}</strong>
+            <small>{activity.description}</small>
+          </span>
           <span className="practice-feature-actions">{activity.ai && <AiGuidanceBadge />}<ArrowUpRight size={20} aria-hidden="true" /></span>
         </Link>
       ))}
@@ -74,14 +85,7 @@ export default function PracticePage() {
         <h2>Refineries</h2>
         <p>Explore an idea or get feedback on a draft. You can download a record of your work. Follow your teacher’s rules for using AI on assessed work.</p>
         <RefineryLinks related={{
-          comparison: <>
-            {paperTwo && <Link href={`${paperTwo.href}#practice`}>Draw a past Paper 2 question</Link>}
-            <Link href="/resources/unpacking-questions#original-practice-question">Try an original practice question</Link>
-          </>,
-          "global-issue": orals.length > 0 && <>
-            <span>Rehearse your IO</span>
-            {orals.map(oral => <Link key={oral.href} href={`${oral.href}#personal-preparation-tools`} aria-label={`Rehearse your IO in ${oral.courseName}`}>{oral.courseName}</Link>)}
-          </>,
+          comparison: <Link href="/resources/unpacking-questions#original-practice-question">Try an original Paper 2 question</Link>,
         }} />
       </section>
 

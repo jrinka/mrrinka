@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { courseSchema, courseSectionName, itemSchema } from "../lib/schema";
 import { courses, publicCourse } from "../lib/content";
 import { splitGuideSections } from "../lib/guide-sections";
-import { getTextTypeExample, textTypeGuideIds } from "../lib/text-type-guides";
+import { getTextTypeExample, literatureExampleLinks, textTypeGuideIds } from "../lib/text-type-guides";
 test("all course seeds have valid references and working activities", () => {
   for (const course of courses) {
     assert.ok(courseSchema.safeParse(course).success);
@@ -103,6 +103,8 @@ test("shared guidance can carry a different rubric for each course's Individual 
     const publishedOral = () => publicCourse("literature").items.find(i => i.id === literature.id);
     assert.deepEqual(publishedOral()?.rubrics, [literatureFile]);
     assert.equal(publishedOral()?.body, source.body);
+    assert.equal(publishedOral()?.summary, literature.summary);
+    assert.notEqual(publishedOral()?.summary, source.summary);
     assert.deepEqual(publicCourse("language-literature").items.find(i => i.id === source.id)?.rubrics, [langLitFile]);
     literature.rubrics = [];
     assert.deepEqual(publishedOral()?.rubrics, []);
@@ -142,7 +144,10 @@ test("IB text-type guides have clear course labels and routes back to Paper 1", 
     const paperOne = pages.find(item => item.title === "Paper 1" && item.section === "assessment");
     assert.equal(guide?.section, "text-types");
     assert.ok(guide?.body.includes(`/courses/${course}/assessment/${paperOne?.id}`));
-    if (course === "literature") assert.ok(paperOne?.body.includes(`/courses/${course}/text-types/${id}`));
+    if (course === "literature") {
+      assert.ok(paperOne?.body.includes("## Method"));
+      assert.ok(literatureExampleLinks(pages).includes(`/courses/${course}/text-types/${id}`));
+    }
   }
   const paperOne = publicCourse("language-literature").items.find(item => item.section === "assessment" && item.title === "Paper 1");
   const stepTwo = paperOne?.body.match(/^### 2\..*\n([\s\S]*?)\n### 3\./m)?.[1];
@@ -183,4 +188,44 @@ test("each registered reading follows the sections and passages of its own examp
       }
     }
   }
+});
+
+test("the Literature directory lists only available published examples, including deep links", () => {
+  const pages = publicCourse("literature").items;
+  const links = literatureExampleLinks(pages);
+  const forms = pages.filter(item => item.section === "text-types");
+  assert.equal(forms.length, 4);
+  for (const form of forms) {
+    const guide = getTextTypeExample(form.id)!;
+    const base = `/courses/literature/text-types/${form.id}?view=example`;
+    assert.ok(links.includes(`[${guide.shortTitle}](${base})`));
+    for (const extra of guide.additional ?? []) {
+      assert.ok(links.includes(`[${extra.shortTitle}](${base}&example=${extra.key})`));
+    }
+    assert.equal(literatureExampleLinks([{ ...form, published: false }]), "");
+    assert.equal(literatureExampleLinks([{ ...form, body: "Overview only" }]), "");
+    const primary = literatureExampleLinks([{ ...form, body: form.body.split("## Additional worked example:")[0] }]);
+    assert.ok(primary.includes(base));
+    assert.ok(!primary.includes("&example="));
+  }
+  assert.equal(literatureExampleLinks(publicCourse("language-literature").items), "");
+});
+
+test("HL Essay guides use the same rubric and give course-specific choices and models", () => {
+  const essay = (course: "language-literature" | "literature") =>
+    publicCourse(course).items.find(i => i.section === "assessment" && i.title === "Higher Level Essay")!;
+  const langLit = essay("language-literature");
+  const lit = essay("literature");
+  assert.notEqual(langLit.id, lit.id);
+  for (const item of [langLit, lit]) {
+    assert.equal(item.sharedFrom, undefined);
+    assert.deepEqual(item.rubrics?.map(file => file.url).sort(), ["/rubrics/ib-english-a/hl-essay.docx", "/rubrics/ib-english-a/hl-essay.pdf"]);
+    assert.match(item.body, /1,200–1,500/);
+    assert.match(item.body, /## Practice/);
+    assert.ok(item.body.includes("(/resources/hle-inquiries)"));
+  }
+  assert.match(langLit.body, /one non-literary body of work/);
+  assert.ok(langLit.body.includes("(/resources/hle-inquiries?example=campaign)"));
+  assert.match(lit.body, /one literary work/);
+  assert.doesNotMatch(lit.body, /non-literary|example=campaign/);
 });

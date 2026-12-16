@@ -831,7 +831,7 @@ h3 {
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 20px;
   align-items: start;
-  min-height: 190px;
+  min-height: 155px;
   padding: 22px;
 }
 .assessment-card:nth-child(2n) .assessment-card-copy {
@@ -849,16 +849,8 @@ h3 {
   text-align: center;
 }
 .assessment-card-copy h2 { margin: 1px 0 8px; }
-.assessment-card-copy p { margin: 0 0 22px; color: var(--muted); font-size: 0.9rem; }
+.assessment-card-copy p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .assessment-card-copy > svg { margin-top: 5px; }
-.assessment-stages { display: flex; gap: 5px; flex-wrap: wrap; }
-.assessment-stages span {
-  padding: 3px 6px;
-  background: rgba(255, 255, 255, 0.62);
-  color: #555b5e;
-  font: 400 0.56rem var(--font-accent);
-  letter-spacing: 0.06em;
-}
 .assessment-card-credit {
   min-height: 31px;
   padding: 6px 12px;
@@ -1083,9 +1075,20 @@ h3 {
   border-top: 3px solid var(--citron);
   padding-top: 24px;
 }
+.practice-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin: 18px 0;
+  font-weight: 600;
+}
+.practice-quick-links summary { text-decoration: underline; text-underline-offset: 4px; }
+.practice-quick-links details a { display: block; margin-top: 8px; font-weight: 400; }
+.practice-quick-links :is(a, summary):is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 .practice-feature {
   display: grid;
-  grid-template-columns: 16px minmax(0, 1fr) 86px;
+  grid-template-columns: minmax(0, 1fr) 86px;
   min-height: 168px;
   align-items: center;
   gap: 20px;
@@ -1103,10 +1106,10 @@ h3 {
   border-color: var(--citron);
 }
 .practice-feature-index {
+  display: block;
+  margin-bottom: 6px;
   color: var(--citron);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
 }
 .practice-feature-actions { display:flex; align-items:center; justify-content:flex-end; gap:20px; }
 .ai-guidance-badge {
@@ -1786,8 +1789,8 @@ h3 {
     min-height:0;
     padding: 18px;
   }
-  .practice-feature-index { grid-column: 1 / -1; writing-mode: horizontal-tb; transform: none; }
-  .practice-feature { row-gap: 6px; }
+  .practice-quick-links { flex-direction: column; gap: 10px; }
+  .practice-feature-actions { gap: 10px; }
   .passage-console { grid-template-columns: 1fr; }
   .passage-response { position: static; }
   .passage-source blockquote {
@@ -2143,7 +2146,7 @@ h3 {
   padding: 48px 0 42px;
   border-bottom: 1px solid var(--ink);
 }
-.global-page-head > span {
+.global-page-head > span:not(.ai-guidance-badge) {
   color: var(--muted);
   font-family: var(--font-accent);
 }
@@ -2374,7 +2377,7 @@ h3 {
 .refinery-related { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 16px; padding:12px 22px; border-top:1px solid var(--line); font-size:.9rem; }
 .refinery-related a:is(:hover, :focus-visible), .practice-reading a:is(:hover, :focus-visible) { text-decoration-thickness:2px; }
 .refinery-links strong { font-family: var(--font-literary); font-size: 1.5rem; font-weight: 400; }
-.refinery-links .mono { font-size: .7rem; color: var(--muted); }
+.refinery-card > .mono { font-size: .7rem; color: var(--muted); }
 .refinery-workspace { max-width: 900px; }
 .refinery-fields { border: 0; margin: 0; padding: 0; min-width: 0; }
 .refinery-save { padding: 24px 0; }
@@ -2604,7 +2607,7 @@ html[data-theme="dark"] :is(.button:not(.secondary),.interior-sidebar a:is(:hove
 html[data-theme="dark"] .button:not(.secondary) { background:var(--citron); }
 html[data-theme="dark"] .button.secondary:not(:disabled):is(:hover, :focus-visible) { background:var(--panel-cool); }
 html[data-theme="dark"] :is(.content-card:is(:hover, :focus-visible),.p1-section h2 button[aria-expanded=true]) { color:var(--ink); }
-html[data-theme="dark"] :is(.assessment-stages span,.assessment-card-credit) { background:var(--panel-cool); color:var(--muted); }
+html[data-theme="dark"] .assessment-card-credit { background:var(--panel-cool); color:var(--muted); }
 html[data-theme="dark"] :is(.archive-image,.archive-card-art > div,.assessment-card-image,.landing-plate > div,.guide-plate) { background:#dddcd2; }
 html[data-theme="dark"] :is(.scan-marks,.landing-plate-label,.archive-image > span,.assessment-card-image > .mono) { color:#25282b; }
 html[data-theme="dark"] :is(.p1-panel-heading,.passage-source footer) { background:var(--panel-cool); color:var(--ink); }
@@ -3079,7 +3082,6 @@ html[data-theme="dark"] .dossier-nav a:is(:hover, :focus-visible) { color:var(--
 .interactive-practice-label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; line-height: 1.5; letter-spacing: .02em; }
 .practice-shortcuts { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; padding: 16px 20px; border: 1px solid var(--line); border-left: 4px solid var(--citron); background: var(--panel-citron); margin-bottom: 24px; font-size: 14px; }
 .paper-two-practice { background: var(--panel-citron); }
-.paper-two-practice header > .interactive-practice-label { display: flex; margin-bottom: 12px; }
 #paper-two-practice-title { scroll-margin-top: 24px; }
 .p2-guidance .p1-section h2 button > .interactive-practice-label { margin-left: auto; flex-wrap: wrap; }
 @media (max-width: 540px) { .practice-shortcuts { align-items: flex-start; flex-direction: column; } .p2-guidance .p1-section h2 button { flex-wrap: wrap; } }

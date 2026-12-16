@@ -1,6 +1,38 @@
 import ReferencePlate from "@/components/reference-plate";
 import GlobalShell from "@/components/global-shell";
 import CalendarExplorer from "@/components/calendar-explorer";
-import {publicationEndLabel} from "@/lib/cycle";
-export const metadata={title:"My calendar"};
-export default function Page(){return <GlobalShell><div className="reference-intro calendar-intro"><div className="global-page-head"><span className="mono">8-DAY ROTATING BLOCK SCHEDULE</span><h1>My calendar</h1><p>Classes rotate through eight school days. Weekends and holidays pause the cycle; Wednesday has its own bell times.</p><a className="button secondary" href="https://calendly.com/jrinka-isb/30min" target="_blank" rel="noreferrer">Schedule a meeting ↗</a></div><ReferencePlate kind="calendar" /></div><CalendarExplorer/><p className="hint">Published window: August 11–{publicationEndLabel}. Fall break: 25 September–5 October. The cycle resumes on 6 October at Day 2. November 5–6: parent-teacher conferences; November 19: staff professional day; November 20: school holiday. No classes on these dates; the cycle pauses and resumes on the next teaching day. December 18: half day; class and dismissal times await confirmation. Winter break: December 21–January 8. All class times use Beijing time. Meeting availability is managed separately in Calendly.</p></GlobalShell>;}
+import { schoolBreaks, schoolCalendarUrl } from "@/lib/cycle";
+
+export const metadata = { title: "My calendar" };
+
+const monthDay = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
+function shortDate(date: string) {
+  return monthDay.format(new Date(`${date}T12:00:00Z`));
+}
+
+export default function Page() {
+  return (
+    <GlobalShell>
+      <div className="reference-intro calendar-intro">
+        <div className="global-page-head">
+          <span className="mono">8-DAY ROTATING BLOCK SCHEDULE</span>
+          <h1>My calendar</h1>
+          <p>Classes rotate through eight school days. Weekends, holidays, conferences, and professional days pause the cycle. Wednesdays have different bell times.</p>
+          <a className="button secondary" href="https://calendly.com/jrinka-isb/30min" target="_blank" rel="noreferrer">Schedule a meeting ↗</a>
+        </div>
+        <ReferencePlate kind="calendar" />
+      </div>
+      <CalendarExplorer />
+      <details className="hint">
+        <summary>School breaks and days without classes · 2026–27</summary>
+        <ul>
+          {schoolBreaks.map(({ start, end, label }) => (
+            <li key={start}>{shortDate(start)}{end && `–${shortDate(end)}`} · {label}</li>
+          ))}
+        </ul>
+        <a href={schoolCalendarUrl} target="_blank" rel="noreferrer">ISB school calendar (PDF) ↗</a>
+      </details>
+      <p className="hint">All class times use Beijing time. Calendly shows available meeting times separately.</p>
+    </GlobalShell>
+  );
+}

@@ -1,0 +1,38 @@
+.panel { display: contents; }
+.panel[hidden], .jump { display: none; }
+
+/* Match the breakpoint where the source and analysis stack. */
+@media screen and (max-width: 850px) {
+  .panel {
+    display: block;
+    min-width: 0;
+    scroll-margin-top: 12px;
+  }
+  .jump {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    text-align: left;
+    font: inherit;
+    font-size: .85rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: var(--panel-warm);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .jump:is(:hover, :focus-visible) {
+    background: var(--panel-citron);
+    border-color: var(--ink);
+  }
+  .panel :is(button, a, summary, textarea, input, select),
+  .panel :global(.infographic-notes),
+  .panel :global(.advertisement-viewer) {
+    scroll-margin-top: 58px;
+  }
+}

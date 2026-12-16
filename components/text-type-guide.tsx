@@ -14,22 +14,13 @@ import TextTypeOverview from "@/components/text-type-overview";
 import NonfictionGuide from "@/components/nonfiction-guide";
 import DramaGuide from "@/components/drama-guide";
 import CharityAppealGuide from "@/components/charity-appeal-guide";
-import { getTextTypeExample } from "@/lib/text-type-guides";
+import { getTextTypeExample, splitWorkedExamples } from "@/lib/text-type-guides";
 
 export default function TextTypeGuide({ body, itemId, href, showExample, exampleChoice }: { body: string; itemId: string; href: string; showExample: boolean; exampleChoice?: string }) {
-  const marker = "## Worked example\n";
-  const boundary = body.indexOf(marker);
-  const overview = boundary >= 0 ? body.slice(0, boundary) : body;
-  const allWorked = boundary >= 0 ? body.slice(boundary + marker.length) : "";
   const example = getTextTypeExample(itemId);
   if (!example) return <Markdown>{body}</Markdown>;
-  const { title, shortTitle, description, kind, additional: additionalOptions = [] } = example;
-  const parts = allWorked.split(/## Additional worked example: ([^\n]+)\n/);
-  const primaryWorked = parts[0];
-  const availableExamples = additionalOptions.flatMap(option => {
-    const index = parts.findIndex((part, index) => index % 2 === 1 && part === option.marker);
-    return index >= 0 && parts[index + 1]?.trim() ? [{ ...option, body: parts[index + 1] }] : [];
-  });
+  const { title, shortTitle, description, kind } = example;
+  const { overview, primaryWorked, availableExamples } = splitWorkedExamples(body, example);
   const additional = availableExamples.find(option => option.key === exampleChoice);
   const additionalWorked = additional?.body ?? "";
   const isAdditional = Boolean(additional);

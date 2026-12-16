@@ -11,7 +11,7 @@ export const articleExample: LiteraryReading = {
     "url": "/examples/lensa-page-1.png",
     "width": 980,
     "height": 1132,
-    "alt": "Article headline above a vividly coloured AI-generated portrait. The caption contrasts the image with an uncertain future for artists and says copyright law might need to catch up. Image credited to Stable Diffusion. The opening paragraphs follow beneath the caption."
+    "alt": "Article headline above a vividly colored AI-generated portrait. The caption contrasts the image with an uncertain future for artists and says copyright law might need to catch up. Image credited to Stable Diffusion. The opening paragraphs follow beneath the caption."
   },
   "sources": [
     {

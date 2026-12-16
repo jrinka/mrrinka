@@ -13,7 +13,7 @@ import IndividualOralGuide from "@/components/individual-oral-guide";
 import TextTypeIndex from "@/components/text-type-index";
 import TextTypeGuide from "@/components/text-type-guide";
 import CourseSectionTabs from "@/components/course-section-tabs";
-import { hasTextTypeExample } from "@/lib/text-type-guides";
+import { hasTextTypeExample, literatureExampleLinks } from "@/lib/text-type-guides";
 import {
   ArchiveCardArt,
   ArchiveHero,
@@ -56,7 +56,7 @@ function AssessmentIndex({
           <h1>{ibCourse ? "Assessments" : "Writing & discussion"}</h1>
           <p className="intro">
             {ibCourse
-              ? "Start with an assessment. Find the method, criteria, practice, and tools you need to develop your response."
+              ? "Choose an assessment for task guidance, rubrics, examples, and practice."
               : "Return to these guides as the texts change and the tasks ask for more independent thinking."}
           </p>
         </div>
@@ -64,9 +64,9 @@ function AssessmentIndex({
           <Link className="assessment-toolkit-jump" href="/resources">
             <Wrench size={18} />
             <span>
-              <small className="mono">SHARED SYSTEM</small>
+              <small className="mono">ALL COURSES</small>
               <strong>Skills & Methods</strong>
-              <em>Methods used across assessments</em>
+              <em>Reading strategies and writing guides</em>
             </span>
             <ArrowUpRight size={18} />
           </Link>
@@ -95,9 +95,6 @@ function AssessmentIndex({
                 <div>
                   <h2>{assessment.title}</h2>
                   <p>{assessment.summary}</p>
-                  <div className="assessment-stages mono">
-                    <span>ORIENT</span><span>BUILD</span><span>EXAMINE</span><span>PRACTICE</span>
-                  </div>
                 </div>
                 <ArrowUpRight size={20} aria-hidden="true" />
               </div>
@@ -183,6 +180,7 @@ export default async function CoursePage({ params, searchParams }: Props) {
   const base = `/courses/${courseId}`;
   const isLangLitPaperOne =
     courseId === "language-literature" && item?.title === "Paper 1";
+  const isLiteraturePaperOne = courseId === "literature" && item?.title === "Paper 1";
   const href = (i: CourseItem) => `${base}/${i.section}/${i.id}`;
   const query = item?.section === "text-types" ? await searchParams : {};
   const featured = course.items.find((i) => i.id === course.featuredId);
@@ -258,13 +256,13 @@ export default async function CoursePage({ params, searchParams }: Props) {
               )}
             </figure>
           )}
-          {item.section === "assessment" && item.title === "Individual Oral" && courseId !== "english-10" ? <IndividualOralGuide body={item.body} course={courseId} hasRubrics={Boolean(item.rubrics?.length)} /> : item.section === "assessment" && courseId !== "english-10" ? <PaperOneDossier hasRubrics={Boolean(item.rubrics?.length)} paperTwo={item.title === "Paper 2"} body={item.body} workedExample={isLangLitPaperOne} literatureExample={courseId === "literature" && item.title === "Paper 1"} refinery={assessmentRefinery(item.title)} /> : item.section === "text-types" && hasTextTypeExample(courseId, item.id) ? <TextTypeGuide body={item.body} itemId={item.id} href={`${base}/text-types/${item.id}`} showExample={query.view === "example"} exampleChoice={typeof query.example === "string" ? query.example : undefined} /> : <Markdown>{item.body}</Markdown>}
+          {item.section === "assessment" && item.title === "Individual Oral" && courseId !== "english-10" ? <IndividualOralGuide body={item.body} course={courseId} hasRubrics={Boolean(item.rubrics?.length)} /> : item.section === "assessment" && courseId !== "english-10" ? <PaperOneDossier hasRubrics={Boolean(item.rubrics?.length)} paperTwo={item.title === "Paper 2"} body={item.body} workedExample={isLangLitPaperOne} literatureExample={isLiteraturePaperOne} exampleLinks={isLiteraturePaperOne ? literatureExampleLinks(course.items) : undefined} refinery={assessmentRefinery(item.title)} /> : item.section === "text-types" && hasTextTypeExample(courseId, item.id) ? <TextTypeGuide body={item.body} itemId={item.id} href={`${base}/text-types/${item.id}`} showExample={query.view === "example"} exampleChoice={typeof query.example === "string" ? query.example : undefined} /> : <Markdown>{item.body}</Markdown>}
           {item.section === "assessment" && courseId !== "english-10" && (
             <aside className="dossier-toolkit">
               <span className="mono">METHODS / SHARED</span>
               <div>
                 <h2>Skills & Methods</h2>
-                <p>Close reading, evidence, analytical verbs, comparison, and response-building methods shared across the IB courses.</p>
+                <p>Find ways to read closely, select evidence, and connect your ideas.</p>
               </div>
               <div><Link href="/resources">Explore skills & methods <ArrowUpRight size={17} /></Link><br /><Link href="/resources/critical-lenses">Critical Lenses <ArrowUpRight size={17} /></Link><br /><Link href={`${base}/text-types`}>{courseSectionName(courseId, "text-types")} <ArrowUpRight size={17} /></Link></div>
             </aside>

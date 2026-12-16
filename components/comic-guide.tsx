@@ -4,6 +4,7 @@ import StudentInputLabel from "./student-input-label";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Markdown from "./markdown";
+import ReadingWorkspace, { focusReadingStep } from "./reading-workspace";
 import WorkedExampleNavigation, { NotesShortcut, openSectionMap } from "./worked-example-navigation";
 import ExportFormatSelect from "./export-format";
 import { downloadRecord, type ExportFormat } from "@/lib/practice-record";
@@ -24,7 +25,6 @@ export default function ComicGuide({ body, exampleHref }: { body: string; exampl
   const [follow, setFollow] = useState(true);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<HTMLElement>(null);
-  const headings = useRef<(HTMLHeadingElement | null)[]>([]);
   const sourceRef = useRef<HTMLElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const active = sections[activeIndex] ?? sections[0];
@@ -52,10 +52,7 @@ export default function ComicGuide({ body, exampleHref }: { body: string; exampl
     sourceRef.current?.scrollTo({ top: 0 });
     const url = `${exampleHref}#${sections[index].id}`;
     if (window.location.pathname + window.location.search + window.location.hash !== url) window.history.pushState(null, "", url);
-    requestAnimationFrame(() => {
-      headings.current[index]?.focus({ preventScroll: true });
-      workspaceRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
-    });
+    focusReadingStep(workspaceRef);
   }
 
   if (!active) return <Markdown>{body}</Markdown>;
@@ -73,7 +70,7 @@ export default function ComicGuide({ body, exampleHref }: { body: string; exampl
       </ol></div>)}
     </nav>
     </WorkedExampleNavigation>
-    <div className="advertisement-reading-workspace" ref={workspaceRef}>
+    <ReadingWorkspace workspaceRef={workspaceRef}>
       <aside className={`advertisement-viewer ${styles.source}`} ref={sourceRef} tabIndex={0} aria-label="Comic source views">
         <div className="text-type-example-head"><span className="mono">SOURCE / DAVE ROMAN</span><button type="button" onClick={() => dialogRef.current?.showModal()}>Enlarge source ↗</button></div>
         <SourceControls viewIndex={viewIndex} onChange={index => { setViewIndex(index); setFollow(false); }} />
@@ -91,7 +88,7 @@ export default function ComicGuide({ body, exampleHref }: { body: string; exampl
           <button type="button" disabled={activeIndex === sections.length - 1} onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1) ?? "Finished"} →</button>
         </nav>
         {sections.map((section, index) => <section className="advertisement-reading-section" key={section.id} hidden={activeIndex !== index} aria-labelledby={section.id}>
-          <h2 id={section.id} tabIndex={-1} ref={element => { headings.current[index] = element; }}>{section.title}</h2>
+          <h2 id={section.id} tabIndex={-1}>{section.title}</h2>
           <Markdown>{section.body}</Markdown>
           {section.id === "practice-and-transfer" && <ComicNotes />}
         </section>)}
@@ -100,7 +97,7 @@ export default function ComicGuide({ body, exampleHref }: { body: string; exampl
           {activeIndex < sections.length - 1 ? <button type="button" onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1)} →</button> : <button type="button" onClick={() => goTo(0)}>Return to the whole reading ↗</button>}
         </nav>
       </div>
-    </div>
+    </ReadingWorkspace>
     <dialog ref={dialogRef} className={`advertisement-source-dialog ${styles.dialog}`} aria-labelledby="comic-source-title" onClick={event => { if (event.target === dialogRef.current) dialogRef.current?.close(); }}>
       <div className="advertisement-dialog-heading"><h2 id="comic-source-title">I Was Reading That! — source viewer</h2><button type="button" autoFocus onClick={() => dialogRef.current?.close()}>Close ×</button></div>
       <SourceControls viewIndex={viewIndex} onChange={index => { setViewIndex(index); setFollow(false); }} enlarged /><SourceFigure viewIndex={viewIndex} />

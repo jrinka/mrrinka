@@ -1,0 +1,15 @@
+.selected[aria-current] {
+  background: var(--panel-citron);
+  border-color: var(--ink);
+  box-shadow: inset 0 3px 0 var(--ink);
+}
+
+.selected > div {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.selected > div span {
+  text-align: right;
+  margin-left: auto;
+}

@@ -6,6 +6,7 @@ import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import Markdown from "./markdown";
 import SourceInformation from "./source-information";
+import ReadingWorkspace, { focusReadingStep } from "./reading-workspace";
 import WorkedExampleNavigation, { NotesShortcut, openSectionMap } from "./worked-example-navigation";
 import ExportFormatSelect from "./export-format";
 import { downloadRecord, type ExportFormat } from "@/lib/practice-record";
@@ -22,7 +23,6 @@ export default function LiteraryReadingGuide({ body, href, example, exampleHref 
   const [activeIndex, setActiveIndex] = useState(0);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<HTMLElement>(null);
-  const headings = useRef<(HTMLHeadingElement | null)[]>([]);
   const [wholeSource, setWholeSource] = useState(false);
   const [textOnly, setTextOnly] = useState(true);
   const sourceRef = useRef<HTMLElement>(null);
@@ -49,10 +49,7 @@ export default function LiteraryReadingGuide({ body, href, example, exampleHref 
     setTextOnly(false);
     const url = `${readingHref}#${sections[index].id}`;
     if (window.location.pathname + window.location.search + window.location.hash !== url) window.history.pushState(null, "", url);
-    requestAnimationFrame(() => {
-      headings.current[index]?.focus({ preventScroll: true });
-      workspaceRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
-    });
+    focusReadingStep(workspaceRef);
   }
 
   useEffect(() => { sourceRef.current?.scrollTo({ top: 0 }); }, [activeIndex]);
@@ -81,7 +78,7 @@ export default function LiteraryReadingGuide({ body, href, example, exampleHref 
       </ol></div>)}
     </nav>
     </WorkedExampleNavigation>
-    <div className="advertisement-reading-workspace" ref={workspaceRef}>
+    <ReadingWorkspace workspaceRef={workspaceRef} textOnly={textOnly}>
       <div className="source-reading-column">
       <aside className={`advertisement-viewer ${styles.source}`} ref={sourceRef} tabIndex={0} aria-label={`Source: ${example.title}`}>
         <div className="text-type-example-head"><span className="mono">SOURCE / {example.author}</span><span>{example.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" style={{ marginLeft: 12 }}>{source.label} ↗</a>)}</span></div>
@@ -119,7 +116,7 @@ export default function LiteraryReadingGuide({ body, href, example, exampleHref 
           <button type="button" disabled={activeIndex === sections.length - 1} onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1) ?? "Finished"} →</button>
         </nav>
         {sections.map((section, index) => <section className="advertisement-reading-section" key={section.id} hidden={activeIndex !== index} aria-labelledby={section.id}>
-          <h2 id={section.id} tabIndex={-1} ref={element => { headings.current[index] = element; }}>{section.title}</h2>
+          <h2 id={section.id} tabIndex={-1}>{section.title}</h2>
           <Markdown>{section.body}</Markdown>
           {index === 0 && example.firstReading && <section className="infographic-notes" aria-label="First reading before the commentary">
             <h3>Try a first reading</h3>
@@ -139,7 +136,7 @@ export default function LiteraryReadingGuide({ body, href, example, exampleHref 
           {activeIndex < sections.length - 1 ? <button type="button" onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1)} →</button> : <button type="button" onClick={() => goTo(0)}>Return to the whole reading ↗</button>}
         </nav>
       </div>
-    </div>
+    </ReadingWorkspace>
 
   </div>;
 }

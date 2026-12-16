@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ibCourses } from "@/lib/content";
 
 const sharedLinks = [
-  { title: "Skills & Methods", note: "General English resources for reading, analysis, and writing.", label: "FOR EVERY COURSE", href: "/resources" },
+  { title: "Skills & Methods", note: "Reading, analysis, and writing for English 10 and IB.", label: "FOR EVERY COURSE", href: "/resources" },
   { title: "Practice", note: "Try a passage, draw a Paper 2 question, or rehearse your IO.", label: "READ / WRITE / REVISE", href: "/practice" },
   { title: "My calendar", note: "The day cycle and class meetings.", label: "8-DAY CYCLE", href: "/calendar" },
   { title: "Recess", note: "Word games, drawing challenges, and number puzzles for the class.", label: "BRAIN BREAK", href: "/recess" },
@@ -16,7 +16,7 @@ export default function Home() {
   const links = [
     ...ibCourses.map(course => ({
       title: course.title.replace("IB English A: ", ""),
-      note: course.id === "literature" ? "Paper 1, Paper 2, IO, and HLE." : "Paper 1, Paper 2, and the Individual Oral.",
+      note: "Paper 1, Paper 2, Individual Oral, and HL Essay.",
       label: "IB ENGLISH A",
       href: `/courses/${course.id}`,
     })),

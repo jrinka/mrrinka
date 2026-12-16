@@ -68,7 +68,7 @@
             "term": "Imagery",
             "definition": "Descriptive language appealing to the senses (sight, sound, touch, taste, smell).",
             "example": "“The rain hissed on the hot pavement.”",
-            "analysis": "Makes experience vivid and immediate, drawing the reader into the text’s world and reinforcing mood."
+            "analysis": "“Hissed” makes the pavement’s heat audible. The rain sounds like water hitting a hot pan, suggesting how little relief the shower brings."
           },
           {
             "term": "Metaphor",
@@ -231,7 +231,7 @@
         "entries": [
           {
             "term": "Understatement / litotes",
-            "definition": "Understatement minimises something; litotes is a form that affirms by negating its opposite (for example, “not bad”).",
+            "definition": "Understatement minimizes the importance or intensity of something. Litotes does this by denying the opposite, as in “not bad.”",
             "example": "“Not bad” for excellent; “a slight inconvenience” for a disaster.",
             "analysis": "Creates irony or restraint, inviting the audience to supply the fuller meaning."
           },
@@ -246,6 +246,12 @@
             "definition": "The use of irony, exaggeration, or ridicule to criticize.",
             "example": "A mock ad selling “Outrage™, now in convenient daily doses.”",
             "analysis": "Exposes folly or vice while entertaining, prompting the audience to judge the target."
+          },
+          {
+            "term": "Contrast",
+            "definition": "A difference a writer highlights between two ideas, characters, images, or situations.",
+            "example": "In Mary Shelley’s Frankenstein, the creature tells Victor, “I ought to be thy Adam, but I am rather the fallen angel, whom thou drivest from joy for no misdeed.”",
+            "analysis": "The creature expects his creator to care for him as God cared for Adam. By calling himself the “fallen angel” instead, he accuses Victor of casting him out."
           },
           {
             "term": "Juxtaposition",
@@ -270,6 +276,18 @@
       {
         "title": "Structure & Narrative",
         "entries": [
+          {
+            "term": "Pattern / repetition",
+            "definition": "The return of a word, phrase, sound, image, or structure at different points in a text.",
+            "example": "At the end of “Stopping by Woods on a Snowy Evening,” Robert Frost repeats “And miles to go before I sleep.”",
+            "analysis": "The first time, the speaker names the distance ahead. The second time, the line can sound like a reminder to keep going. The speaker may need to hear it again because the woods are so inviting."
+          },
+          {
+            "term": "Archetype",
+            "definition": "A character role, image, or story pattern that recurs across different works.",
+            "example": "A mentor teaches a young traveler how to find the way, then leaves the traveler to continue alone.",
+            "analysis": "The mentor’s departure turns the journey into a test of the traveler’s judgment. What happens if the traveler has to reject the mentor’s advice?"
+          },
           {
             "term": "Foreshadowing",
             "definition": "Hints or clues that anticipate later developments.",
@@ -506,9 +524,9 @@
           },
           {
             "term": "Contrast",
-            "definition": "Degree of difference between light/dark or colors.",
-            "example": null,
-            "analysis": "Strong contrast can emphasize edges or differences; low contrast can soften or obscure them. Explain what is clarified or concealed here."
+            "definition": "The degree of difference in brightness or color between parts of an image.",
+            "example": "A photograph shows a dark figure against a brightly lit doorway.",
+            "analysis": "The contrast makes the figure’s outline easy to see while hiding the person’s expression. We can tell someone has arrived, but we have little sense of their intentions."
           },
           {
             "term": "High-key lighting",
@@ -565,9 +583,9 @@
           },
           {
             "term": "Pattern / repetition",
-            "definition": "Repeated visual elements.",
-            "example": null,
-            "analysis": "Repetition can create rhythm, emphasis, or a sense of monotony or conformity."
+            "definition": "The recurrence of shapes, colors, lines, or other visual elements in an image.",
+            "example": "A photograph shows rows of identical windows. One has a curtain blowing out of it.",
+            "analysis": "The repeated windows make the building look uniform. The single moving curtain hints at an individual life behind one of them."
           },
           {
             "term": "Texture",
@@ -735,10 +753,10 @@
             "analysis": "Ask who is shown, how, and whose viewpoint is centered or excluded."
           },
           {
-            "term": "Stereotype / archetype",
-            "definition": "Simplified, repeated representations of types of people.",
-            "example": null,
-            "analysis": "Discuss whether the image reinforces or subverts the stereotype."
+            "term": "Stereotype",
+            "definition": "An oversimplified assumption about a group that treats its members as if they all share the same traits.",
+            "example": "A cartoon shows every teenager staring at a phone while the adults talk to one another.",
+            "analysis": "Giving every teenager the same pose makes distraction look like a trait of an entire generation. How would the joke change if one adult were staring at a phone too?"
           },
           {
             "term": "Ideology / cultural codes",

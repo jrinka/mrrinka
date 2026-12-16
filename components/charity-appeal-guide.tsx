@@ -4,6 +4,7 @@ import StudentInputLabel from "./student-input-label";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Markdown from "./markdown";
+import ReadingWorkspace, { focusReadingStep } from "./reading-workspace";
 import WorkedExampleNavigation, { NotesShortcut, openSectionMap } from "./worked-example-navigation";
 import ExportFormatSelect from "./export-format";
 import { downloadRecord, type ExportFormat } from "@/lib/practice-record";
@@ -16,7 +17,6 @@ export default function CharityAppealGuide({ body, href }: { body: string; href:
   const [activeIndex, setActiveIndex] = useState(0);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<HTMLElement>(null);
-  const headings = useRef<(HTMLHeadingElement | null)[]>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const active = sections[activeIndex] ?? sections[0];
   const note = active ? reading[active.id] : undefined;
@@ -38,10 +38,7 @@ export default function CharityAppealGuide({ body, href }: { body: string; href:
     setActiveIndex(index);
     const url = `${href}?view=example&example=wwf#${sections[index].id}`;
     if (window.location.pathname + window.location.search + window.location.hash !== url) window.history.pushState(null, "", url);
-    requestAnimationFrame(() => {
-      headings.current[index]?.focus({ preventScroll: true });
-      workspaceRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
-    });
+    focusReadingStep(workspaceRef);
   }
 
   if (!active) return <Markdown>{body}</Markdown>;
@@ -59,8 +56,8 @@ export default function CharityAppealGuide({ body, href }: { body: string; href:
       </ol></div>)}
     </nav>
     </WorkedExampleNavigation>
-    <div className="advertisement-reading-workspace" ref={workspaceRef}>
-      <aside className={`advertisement-viewer ${styles.source}`} aria-label="WWF source and reading notes">
+    <ReadingWorkspace workspaceRef={workspaceRef}>
+      <aside className={`advertisement-viewer ${styles.source}`} tabIndex={-1} aria-label="WWF source and reading notes">
         <div className="text-type-example-head"><span className="mono">SOURCE / WWF-UK</span><a href={example.url} target="_blank" rel="noopener noreferrer">Read complete source ↗</a></div>
         <figure className={styles.figure}>
           <button type="button" aria-label="Enlarge opening image" onClick={() => dialogRef.current?.showModal()}><Image src={example.image} alt={example.imageAlt} width={950} height={432} unoptimized loading="eager" /><span>Enlarge opening image ↗</span></button>
@@ -80,7 +77,7 @@ export default function CharityAppealGuide({ body, href }: { body: string; href:
           <button type="button" disabled={activeIndex === sections.length - 1} onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1) ?? "Finished"} →</button>
         </nav>
         {sections.map((section, index) => <section className="advertisement-reading-section" key={section.id} hidden={activeIndex !== index} aria-labelledby={section.id}>
-          <h2 id={section.id} tabIndex={-1} ref={element => { headings.current[index] = element; }}>{section.title}</h2>
+          <h2 id={section.id} tabIndex={-1}>{section.title}</h2>
           <Markdown>{section.body}</Markdown>
           {section.id === "practice-and-transfer" && <CharityNotes />}
         </section>)}
@@ -89,7 +86,7 @@ export default function CharityAppealGuide({ body, href }: { body: string; href:
           {activeIndex < sections.length - 1 ? <button type="button" onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1)} →</button> : <button type="button" onClick={() => goTo(0)}>Return to the whole reading ↗</button>}
         </nav>
       </div>
-    </div>
+    </ReadingWorkspace>
     <dialog ref={dialogRef} className={`advertisement-source-dialog ${styles.dialog}`} aria-labelledby="charity-source-title" onClick={event => { if (event.target === dialogRef.current) dialogRef.current?.close(); }}>
       <div className="advertisement-dialog-heading"><h2 id="charity-source-title">WWF — opening excerpt</h2><button type="button" autoFocus onClick={() => dialogRef.current?.close()}>Close ×</button></div>
       <figure className={styles.figure}><Image src={example.image} alt={example.imageAlt} width={950} height={432} unoptimized /><figcaption>{example.imageCredit} <a href={example.url} target="_blank" rel="noopener noreferrer">Read complete source ↗</a></figcaption></figure>

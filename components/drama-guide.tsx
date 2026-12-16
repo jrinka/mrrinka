@@ -4,6 +4,7 @@ import StudentInputLabel from "./student-input-label";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Markdown from "./markdown";
 import SourceInformation from "./source-information";
+import ReadingWorkspace, { focusReadingStep } from "./reading-workspace";
 import WorkedExampleNavigation, { NotesShortcut, openSectionMap } from "./worked-example-navigation";
 import ExportFormatSelect from "./export-format";
 import { downloadRecord, type ExportFormat } from "@/lib/practice-record";
@@ -16,7 +17,6 @@ export default function DramaGuide({ body, href }: { body: string; href: string 
   const [activeIndex, setActiveIndex] = useState(0);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const routeRef = useRef<HTMLElement>(null);
-  const headings = useRef<(HTMLHeadingElement | null)[]>([]);
   const [wholeSource, setWholeSource] = useState(false);
   const [textOnly, setTextOnly] = useState(true);
   const sourceRef = useRef<HTMLElement>(null);
@@ -42,10 +42,7 @@ export default function DramaGuide({ body, href }: { body: string; href: string 
     setTextOnly(false);
     const url = `${href}?view=example#${sections[index].id}`;
     if (window.location.pathname + window.location.search + window.location.hash !== url) window.history.pushState(null, "", url);
-    requestAnimationFrame(() => {
-      headings.current[index]?.focus({ preventScroll: true });
-      workspaceRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
-    });
+    focusReadingStep(workspaceRef);
   }
 
   useEffect(() => { sourceRef.current?.scrollTo({ top: 0 }); }, [activeIndex]);
@@ -74,7 +71,7 @@ export default function DramaGuide({ body, href }: { body: string; href: string 
       </ol></div>)}
     </nav>
     </WorkedExampleNavigation>
-    <div className="advertisement-reading-workspace" ref={workspaceRef}>
+    <ReadingWorkspace workspaceRef={workspaceRef} textOnly={textOnly}>
       <div className="source-reading-column">
       <aside className={`advertisement-viewer ${styles.source}`} ref={sourceRef} tabIndex={0} aria-label="Drama extract: Fran and Bob">
         <div className="text-type-example-head"><span className="mono">SOURCE / ANDREW BOVELL</span><a href={example.pdf} target="_blank" rel="noopener noreferrer">Original pages ↗</a></div>
@@ -101,7 +98,7 @@ export default function DramaGuide({ body, href }: { body: string; href: string 
           <button type="button" disabled={activeIndex === sections.length - 1} onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1) ?? "Finished"} →</button>
         </nav>
         {sections.map((section, index) => <section className="advertisement-reading-section" key={section.id} hidden={activeIndex !== index} aria-labelledby={section.id}>
-          <h2 id={section.id} tabIndex={-1} ref={element => { headings.current[index] = element; }}>{section.title}</h2>
+          <h2 id={section.id} tabIndex={-1}>{section.title}</h2>
           <Markdown>{section.body}</Markdown>
           {section.id === "practice-and-transfer" && <DramaNotes />}
         </section>)}
@@ -110,7 +107,7 @@ export default function DramaGuide({ body, href }: { body: string; href: string 
           {activeIndex < sections.length - 1 ? <button type="button" onClick={() => goTo(activeIndex + 1)}>Next: {labelFor(activeIndex + 1)} →</button> : <button type="button" onClick={() => goTo(0)}>Return to the whole reading ↗</button>}
         </nav>
       </div>
-    </div>
+    </ReadingWorkspace>
 
   </div>;
 }

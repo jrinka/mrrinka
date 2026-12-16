@@ -4,6 +4,7 @@ import StudentInputLabel from "./student-input-label";
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Markdown from "./markdown";
+import ReadingWorkspace, { focusReadingStep } from "./reading-workspace";
 import WorkedExampleNavigation, { NotesShortcut, openSectionMap } from "./worked-example-navigation";
 import ExportFormatSelect from "./export-format";
 import { downloadRecord, type ExportFormat } from "@/lib/practice-record";
@@ -28,7 +29,6 @@ export default function AdvertisementGuide({ body, href }: { body: string; href:
   const [viewIndex, setViewIndex] = useState(0);
   const sourceRef = useRef<HTMLElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
-  const headingRefs = useRef<(HTMLHeadingElement | null)[]>([]);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const active = sections[activeIndex] ?? sections[0];
 
@@ -37,10 +37,7 @@ export default function AdvertisementGuide({ body, href }: { body: string; href:
     if (!section) return;
     setActiveIndex(index);
     setViewIndex(Math.max(0, views.findIndex(view => view.id === (readingSections[section.id]?.source ?? "whole"))));
-    if (focus) requestAnimationFrame(() => {
-      headingRefs.current[index]?.focus({ preventScroll: true });
-      workspaceRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
-    });
+    if (focus) focusReadingStep(workspaceRef);
   }
 
   useEffect(() => {
@@ -102,7 +99,7 @@ export default function AdvertisementGuide({ body, href }: { body: string; href:
       </ol></div>)}
     </nav>
     </WorkedExampleNavigation>
-    <div className="advertisement-reading-workspace" ref={workspaceRef}>
+    <ReadingWorkspace workspaceRef={workspaceRef}>
       <section className="advertisement-viewer" id="advertisement-source" ref={sourceRef} tabIndex={-1} aria-label="FIJI Water source and close-up views">
         <div className="text-type-example-head"><span className="mono">SOURCE / FIJI WATER</span><button type="button" onClick={() => dialogRef.current?.showModal()}>Enlarge source ↗</button></div>
         <SourceControls viewIndex={viewIndex} onChange={setViewIndex} scope="inline" />
@@ -121,7 +118,7 @@ export default function AdvertisementGuide({ body, href }: { body: string; href:
           <button type="button" disabled={activeIndex === sections.length - 1} onClick={() => goToSection(activeIndex + 1)}>Next: {labelFor(activeIndex + 1) ?? "Finished"} →</button>
         </nav>
         {sections.map((section, index) => <section className="advertisement-reading-section" key={section.id} hidden={activeIndex !== index} aria-labelledby={section.id}>
-          <h2 id={section.id} tabIndex={-1} ref={element => { headingRefs.current[index] = element; }}>{section.title.replace(/^\d+\.\s+/, "")}</h2>
+          <h2 id={section.id} tabIndex={-1}>{section.title.replace(/^\d+\.\s+/, "")}</h2>
           <Markdown>{section.body}</Markdown>
           {section.id === "practice-and-transfer" && <AdvertisementNotes />}
         </section>)}
@@ -134,7 +131,7 @@ export default function AdvertisementGuide({ body, href }: { body: string; href:
           }}>Return to the whole reading ↗</a>}
         </nav>
       </div>
-    </div>
+    </ReadingWorkspace>
     <dialog className="advertisement-source-dialog" ref={dialogRef} aria-labelledby="advertisement-source-dialog-title" onClick={event => { if (event.target === dialogRef.current) dialogRef.current?.close(); }}>
       <div className="advertisement-dialog-heading"><h2 id="advertisement-source-dialog-title">FIJI Water — source viewer</h2><button type="button" autoFocus onClick={() => dialogRef.current?.close()}>Close ×</button></div>
       <SourceControls viewIndex={viewIndex} onChange={setViewIndex} scope="enlarged" />

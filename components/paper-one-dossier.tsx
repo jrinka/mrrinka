@@ -19,7 +19,7 @@ const steps = [
 ];
 const source = "https://www.cdc.gov/tobacco/campaign/tips/resources/ads/pdf-print-ads/beckys-tip-print-ad-7x10.pdf";
 
-export default function PaperOneDossier({ body, workedExample = true, literatureExample = false, refinery, paperTwo = false, hasRubrics = false }: { body: string; hasRubrics?: boolean; workedExample?: boolean; literatureExample?:boolean; refinery?:RefineryKind; paperTwo?:boolean }) {
+export default function PaperOneDossier({ body, exampleLinks, workedExample = true, literatureExample = false, refinery, paperTwo = false, hasRubrics = false }: { body: string; exampleLinks?: string; hasRubrics?: boolean; workedExample?: boolean; literatureExample?:boolean; refinery?:RefineryKind; paperTwo?:boolean }) {
   const sections = body.split(/^## /m).filter(Boolean).map((part) => {
     const [title, ...text] = part.split("\n");
     // Preserve existing links and companion panels when instructional headings change.
@@ -33,15 +33,24 @@ export default function PaperOneDossier({ body, workedExample = true, literature
   const [practiceFocus, setPracticeFocus] = useState(0);
   const [active, setActive] = useState("briefing");
   useEffect(() => {
-    function revealHash() {
-      const id = window.location.hash.slice(1);
-      if (id && document.getElementById(id)?.classList.contains("p1-section")) { setOpen((previous) => previous.includes(id) ? previous : [...previous, id]); setActive(id); }
+    function revealSection(id: string) {
+      if (!id || !document.getElementById(id)?.classList.contains("p1-section")) return;
+      setOpen(previous => previous.includes(id) ? previous : [...previous, id]);
+      setActive(id);
+      if (paperTwo && id === "practice") setPracticeFocus(previous => previous + 1);
     }
+    const revealHash = () => revealSection(window.location.hash.slice(1));
     revealHash();
     function revealLink(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
-      const id = anchor?.getAttribute("href")?.slice(1);
-      if (id && document.getElementById(id)?.classList.contains("p1-section")) { setOpen(previous => previous.includes(id) ? previous : [...previous, id]); setActive(id); }
+      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      // Let the question bank take focus after the disclosure opens, including on repeat visits.
+      if (paperTwo && anchor.hash === "#practice") {
+        event.preventDefault();
+        if (window.location.hash !== anchor.hash) window.history.pushState(null, "", anchor.hash);
+      }
+      revealSection(anchor.hash.slice(1));
     }
     window.addEventListener("hashchange", revealHash);
     document.addEventListener("click", revealLink);
@@ -49,11 +58,11 @@ export default function PaperOneDossier({ body, workedExample = true, literature
       window.removeEventListener("hashchange", revealHash);
       document.removeEventListener("click", revealLink);
     };
-  }, []);
+  }, [paperTwo]);
   return (
     <div className={`p1-workbench ${paperTwo ? "p2-guidance" : ""} ${workedExample || literatureExample ? "" : "p1-guidance-only"}`}>
       <div className="p1-guidance">
-        {paperTwo && <nav className="practice-shortcuts" aria-label="Paper 2 practice shortcut"><InteractivePracticeLabel /><a href="#practice" onClick={event => { event.preventDefault(); window.history.pushState(null, "", "#practice"); setOpen(previous => previous.includes("practice") ? previous : [...previous, "practice"]); setActive("practice"); setPracticeFocus(previous => previous + 1); }}>Start a comparative argument</a></nav>}
+        {paperTwo && <nav className="practice-shortcuts" aria-label="Paper 2 practice shortcut"><InteractivePracticeLabel /><a href="#practice">Draw a Paper 2 question</a></nav>}
         <div className="p1-panel-heading"><span className="mono">ASSESSMENT GUIDE</span><button type="button" onClick={() => setOpen(open.length === sections.length ? [] : sections.map(s => s.id))}>{open.length === sections.length ? "Collapse all" : "Expand all"}</button></div>
         {sections.map((section, index) => (
           <section className="p1-section" id={section.id} key={section.id}>
@@ -62,6 +71,7 @@ export default function PaperOneDossier({ body, workedExample = true, literature
               {(workedExample || literatureExample) && <a className="p1-companion-jump" href="#worked-example" onClick={() => setActive(section.id)}>See this in the {literatureExample ? "poem" : "advertisement"} ↓</a>}
               {section.id === "criteria" && hasRubrics && <p><a href="#assessment-rubrics">See rubric downloads</a></p>}
               <Markdown>{section.text}</Markdown>
+              {exampleLinks && section.id === "method" && <Markdown>{exampleLinks}</Markdown>}
               {section.id === "practice" && literatureExample && <LiteraturePractice/>}
               {section.id === "practice" && paperTwo && <PaperTwoPractice focusRequest={practiceFocus}/>}
               {section.id === "practice" && refinery && !literatureExample && !paperTwo && <RefineryLinks kind={refinery} />}

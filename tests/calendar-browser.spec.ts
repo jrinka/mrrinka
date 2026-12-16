@@ -2,17 +2,17 @@ import {test, expect} from "@playwright/test";
 const calendarUrl = `${process.env.CALENDAR_BASE_URL ?? "http://127.0.0.1:3000"}/calendar`;
 
 for (const [instant, expired] of [
-  ["2026-12-18T15:59:00Z", false],
-  ["2026-12-18T16:00:00Z", true],
-  ["2026-12-21T04:00:00Z", true],
+  ["2027-06-17T15:59:00Z", false],
+  ["2027-06-17T16:00:00Z", true],
+  ["2027-06-21T04:00:00Z", true],
 ] as const) {
   test(`calendar publication state at ${instant}`, async ({page}) => {
     await page.clock.setFixedTime(new Date(instant));
     await page.goto(calendarUrl);
     const picker = page.getByLabel("Choose a date");
     const selected = page.locator(".calendar-selected");
-    await expect(page.getByRole("status")).toContainText("December 18, 2026");
-    await expect(picker).toHaveAttribute("max", "2026-12-18");
+    await expect(page.getByRole("status")).toContainText("June 17, 2027");
+    await expect(picker).toHaveAttribute("max", "2027-06-17");
     if (expired) {
       await expect(page.getByRole("status")).toContainText("No current schedule is available");
       await expect(picker).toHaveValue("");
@@ -25,7 +25,7 @@ for (const [instant, expired] of [
       await expect(selected).toContainText("Choose a published date");
       await expect(selected).not.toContainText("Loading");
     } else {
-      await expect(picker).toHaveValue("2026-12-18");
+      await expect(picker).toHaveValue("2027-06-17");
       await expect(selected).toContainText("Half day");
       await expect(page.locator(".schedule-list")).toHaveCount(0);
       await expect(page.getByRole("status")).not.toContainText("expired");
@@ -35,7 +35,9 @@ for (const [instant, expired] of [
   });
 }
 
-for (const [today, next] of [["2026-10-31","2026-11-02"],["2026-11-05","2026-11-09"],["2026-11-06","2026-11-09"],["2026-11-19","2026-11-23"],["2026-11-20","2026-11-23"]]) {
+for (const [today, next] of [["2026-10-31","2026-11-02"],["2026-11-05","2026-11-09"],["2026-11-06","2026-11-09"],["2026-11-19","2026-11-23"],["2026-11-20","2026-11-23"],
+  ["2026-12-21","2027-01-11"],["2027-02-03","2027-02-15"],["2027-03-26","2027-04-06"],["2027-04-22","2027-04-26"],
+  ["2027-05-03","2027-05-04"],["2027-06-09","2027-06-10"]]) {
   test(`next school day on ${today}`, async ({page}) => {
     await page.clock.setFixedTime(new Date(`${today}T04:00:00Z`));
     await page.goto(calendarUrl);
@@ -83,13 +85,13 @@ for (const width of [1440, 390]) {
       if (date !== "18") await expect(selected.locator(".schedule-list")).toBeVisible();
     }
     await expect(selected).toContainText("Half day");
-    await expect(selected).toContainText("once confirmed");
-    await expect(page.locator(".schedule-list")).toHaveCount(0);
+    await expect(selected.getByRole("listitem")).toHaveText([
+      "08:15–10:00Homeroom", "10:00Move to the theater",
+      "10:15–11:30End of Semester & Leavers’ Assembly", "11:30Dismissal", "11:45Student buses depart"
+    ]);
+    await expect(page.locator(".cycle-grid-section")).toHaveCount(0);
     await expect(selected).not.toContainText("Regular bell times");
-    await expect(selected).not.toContainText("10:30");
-    await expect(selected).not.toContainText("11:30");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({path:`/tmp/calendar-half-day-${width}.png`, fullPage:true});
     await picker.fill("2026-12-16");
     await expect(selected).toContainText("P2 · 09:40–11:00");
     await expect(selected.locator(".schedule-list")).not.toContainText("Mentoring");
@@ -97,3 +99,35 @@ for (const width of [1440, 390]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("the grid follows the selected date and clears manual comparisons", async ({page}) => {
+  await page.clock.setFixedTime(new Date("2026-12-16T04:00:00Z"));
+  await page.goto(calendarUrl);
+  const picker = page.getByLabel("Choose a date");
+  const selected = page.locator(".calendar-selected");
+  const active = page.locator('.cycle-card[aria-current="true"]');
+  const regular = page.getByRole("button", {name: "Mon / Tue / Thu / Fri"});
+  const wednesday = page.getByRole("button", {name: "Wednesday"});
+  await expect(active).toContainText("D1");
+  await expect(active).toContainText("09:40–11:00");
+  await expect(active).not.toContainText("Mentoring");
+  await expect(wednesday).toHaveAttribute("aria-pressed", "true");
+
+  await regular.click();
+  await expect(active).toContainText("09:45–11:05");
+  await expect(selected).toContainText("09:40–11:00");
+  await expect(page.getByText(/comparing bell times/)).toBeVisible();
+
+  await picker.fill("2027-01-13");
+  await expect(active).toContainText("D6");
+  await expect(active).toContainText("09:40–11:00");
+  await expect(wednesday).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText(/comparing bell times/)).toHaveCount(0);
+  await picker.fill("2027-01-14");
+  await expect(active).toContainText("D7");
+  await expect(active).toContainText("Mentoring");
+  await expect(regular).toHaveAttribute("aria-pressed", "true");
+  await picker.fill("2027-02-04");
+  await expect(active).toHaveCount(0);
+  await expect(selected).toContainText("Chinese New Year break");
+});

@@ -35,13 +35,17 @@ export default function ResourcesPage() {
   const groups = [
     {title:"Reading a text",items:[
       {href:"/resources/critical-lenses",title:"Critical Lenses",summary:"Questions that open up a reading, with examples and further reading."},
-      ...[...shared.values()].filter(({item})=>/TPCASTT|SOAPSTone/i.test(item.title)).map(({item,courseId})=>({href:`/courses/${courseId}/resources/${item.id}`,title:item.title,summary:item.summary})),
+      ...[...shared.values()].filter(({item})=>/TPCASTT|SOAPSTone/i.test(item.title)).map(({item})=>
+        /TPCASTT/i.test(item.title)
+          ? {href:"/resources/reading-methods/tpcastt",title:"Read a poem with TPCASTT",summary:"Explore Sylvia Plath’s “Mirror” and download a worksheet to use with another poem."}
+          : {href:"/resources/reading-methods/soapstone",title:"Analyze a speech with SOAPSTone",summary:"Study Lincoln’s Gettysburg Address and download a worksheet for a speech or ad."}
+      ),
     ]},
     {title:"Building a response",items:[
       {href:"/resources/unpacking-questions",title:"Unpacking Paper 1 & Paper 2 questions",summary:"Worked breakdowns and original comparison prompts to practice with."},
       {href:"/resources/observation-to-analysis",title:"From observation to analysis",summary:"Read a passage from class, try a worked sentence, or check your paragraph."},
       {href:"/resources/paper-1-introductions",title:"Paper 1: Introductions & thesis statements",summary:"Step-by-step guidance with literary and non-literary worked examples."},
-      {href:"/resources/hle-inquiries",title:"HLE: how an inquiry develops",summary:"A short scene and a flowchart showing how observations become a working inquiry."},
+      {href:"/resources/hle-inquiries",title:"HLE: how an inquiry develops",summary:"Follow a reader from a first observation to a focused question about a story or a campaign."},
     ]},
     {title:"Language & reference",items:[
       {href:"/resources/analysis-reference",title:"Terms for analysis",summary:"Literary, rhetorical and visual terms: definitions, examples and possible analysis."},

@@ -80,9 +80,9 @@ export const northangerAbbeyExample: LiteraryReading = {
     }
   },
   "firstReading": {
-    "prompt": "Choose one thing Catherine does. How does the narrator describe it? What word would you use?",
-    "model": "I thought Catherine sounded energetic when she chose cricket. The narrator calls watering a rosebush “more heroic.” That made me wonder why watering a plant would make her a better heroine.",
-    "complication": "Catherine also picks flowers she’s been told to leave alone. Does that change the word you’d use to describe her? Why?"
+    "prompt": "Look at the last sentence. Which words does the narrator use to describe Catherine? What word would you choose for the girl rolling down the hill?",
+    "model": "I’d call Catherine lively. The narrator calls her “noisy and wild,” but when I picture her rolling down the hill, I wonder why a heroine shouldn’t have that much fun.",
+    "complication": "Catherine also “hated confinement and cleanliness.” Does that detail change your view of her, or does it tell you more about what the narrator expects?"
   },
   "fields": [
     {

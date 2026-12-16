@@ -1,30 +1,25 @@
-# Calendar publication through Semester 1, 2026
+# ISB calendar, 2026–27
 
-The published window ends December 18, 2026. The eight-day rotation continues from October 30 (Day 4), preserving all earlier assignments and the September 25–October 5 break.
+The published schedule covers August 11, 2026 through June 17, 2027. The calendar uses Beijing time. Once that window expires, the picker no longer defaults to an old date. Students can still look up a past date.
 
-November closures do not consume cycle days:
+## Verification
 
-- November 5–6: parent-teacher conferences, no classes. Jason confirmed the pause on October 30, 2026.
-- November 19: staff professional day, no classes.
-- November 20: school holiday.
+- The [ISB MS/HS rotation feed](https://www.isb.cn/fs/calendar-manager/events.ics?calendar_ids=310) lists the date and cycle day for each school day. On December 16, 2026, the feed covered November 16 through June 17. All 95 Semester 2 dates and cycle days are checked in the cycle tests.
+- The [official 2026–27 school calendar](https://www.isb.cn/fs/resource-manager/view/f4f84ce6-062a-49ad-bba2-4628f91f1327) gives school breaks, professional days, conferences and half days. The [school calendar page](https://www.isb.cn/news-medianews/calendar) links to the annual calendar.
+- Teaching slots follow the existing eight-day timetable. Wednesdays skip mentoring and use the 09:40 start for P2 confirmed on September 21, 2026.
 
-All four dates are also listed in the [official ISB 2026–27 calendar](https://resources.finalsite.net/images/v1765417883/isbeijing/etmeoglowpsmtidekcog/Calendar2026-27v4.pdf), checked October 30, 2026 using Kagi. The annual calendar is linked from the [school calendar page](https://www.isb.cn/news-medianews/calendar).
+## Rotation checkpoints
 
-Checkpoints: November 2 D5; November 4 D7; November 9 D8; November 18 D7; November 23 D8; November 30 D5. Wednesday bell times are unchanged, with no mentoring and P2 beginning at 09:40.
+| Disruption | Last school day before | First school day after |
+| --- | --- | --- |
+| Mid-Autumn Festival and fall break | September 24 · D1 | October 6 · D2 |
+| November conferences | November 4 · D7 | November 9 · D8 |
+| November professional day and holiday | November 18 · D7 | November 23 · D8 |
+| Winter break | December 18 · D3 | January 11 · D4 |
+| February professional day and Chinese New Year | February 2 · D4 | February 15 · D5 |
+| March professional day and spring break | March 25 · D1 | April 6 · D2 |
+| April conferences | April 21 · D5 | April 26 · D6 |
+| Labor Day | April 30 · D2 | May 4 · D3 |
+| Dragon Boat Festival | June 8 · D4 | June 10 · D5 |
 
-The date picker and publication notices use the shared endpoint. After December 18 in Beijing time, no past schedule is selected automatically; manually selected published dates remain available as historical schedules.
-
-
-## December extension (verified November 20, 2026)
-
-The [official ISB MS/HS rotation feed, calendar 310](https://www.isb.cn/fs/calendar-manager/events.ics?calendar_ids=310) confirms every December assignment:
-
-| Dates | Cycle days, in date order |
-| --- | --- |
-| December 1–4 | 6, 7, 8, 1 |
-| December 7–11 | 2, 3, 4, 5, 6 |
-| December 14–18 | 7, 8, 1, 2, 3 |
-
-These match continuation of the established rotation; the generator preserves all August–November assignments. Jason reiterated that November 19 and 20 had no student classes.
-
-The [official annual calendar](https://www.isb.cn/fs/resource-manager/view/f4f84ce6-062a-49ad-bba2-4628f91f1327) identifies December 18 as the last day of Semester 1 (half day), and December 21–January 8 as winter break. December 18 remains Day 3, but its class schedule, ordinary bell-time grid, and dismissal time are withheld until confirmed. An assembly time is not evidence of dismissal. No assembly or unrelated events are included.
+December 18 (Day 3) and June 17 (Day 2) are half days. The standard timetable is suppressed for both dates. The December 11 HS Friday Flyer confirms the December 18 student schedule, including 11:30 dismissal. June 17 times remain unconfirmed.

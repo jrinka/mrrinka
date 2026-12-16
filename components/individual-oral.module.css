@@ -22,8 +22,12 @@
 .tool { margin-top: 28px; border: 1px solid var(--line); padding: 24px; background: var(--surface, var(--paper)); }
 .tool h3 { margin-top: 0; }
 .tool p, .example p { font-size: 15px; line-height: 1.75; }
-.selectLabel { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700; flex: 1; min-width: 180px; }
+.rehearsal { scroll-margin-top: 18px; }
+.selectLabel { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 700; flex: 1 1 225px; min-width: 0; }
 .selectLabel select { padding: 10px; width: 100%; border: 1px solid var(--line); border-radius: 0; color: var(--ink); background: var(--paper); font: inherit; }
+.selectLabel select:disabled { color: var(--muted); cursor: not-allowed; }
+.note a { text-decoration: underline; text-underline-offset: 3px; }
+.note a:is(:hover, :focus-visible) { text-decoration-thickness: 2px; }
 .timeline { padding: 0; list-style: none; margin: 24px 0; }
 .timeline li { display: grid; grid-template-columns: 118px 1fr; gap: 18px; border-top: 1px solid var(--line); padding: 17px 0; }
 .timeline li:first-child, .timeline li:last-child { border-top-color: var(--ink); }

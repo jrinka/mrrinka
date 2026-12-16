@@ -77,3 +77,21 @@ test('HLE retries malformed structure once and never returns malformed output',a
  calls=0;await assert.rejects(()=>inquiryFeedback(hleInput,async()=>{calls++;return '{"observation":"ok","questions":[],"extra":"invalid"}';}),/Invalid HLE/);assert.equal(calls,2);
  calls=0;await assert.rejects(()=>inquiryFeedback(hleInput,async()=>{calls++;throw Error('timeout');}),/timeout/);assert.equal(calls,1);
 });
+
+test("HLE coaching follows the selected course and accepts visual or audio evidence", async () => {
+  for (const course of ["language-literature", "literature"] as const) {
+    const input = { ...hleInput, course };
+    let prompt = "";
+    await inquiryFeedback(input, async system => {
+      prompt = system;
+      return JSON.stringify({ observation: "Your question has a clear focus.", questions: [] });
+    });
+    if (course === "language-literature") {
+      assert.match(prompt, /framing, layout, sound, or editing/);
+      assert.match(prompt, /shared authorship/);
+    } else {
+      assert.match(prompt, /one studied literary work/);
+      assert.doesNotMatch(prompt, /shared authorship/);
+    }
+  }
+});
