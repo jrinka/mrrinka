@@ -1,8 +1,8 @@
 'use client';
+import AiModelInfo, { type AiProvider } from "./ai-model-info";
 import {useRef,useState} from 'react';
 import {Sparkles} from 'lucide-react';
 import type {ChangeFeedback} from '@/lib/what-changes-feedback';
-import AiModelInfo from './ai-model-info';
 import Image from 'next/image';
 import Link from 'next/link';
 import {changeExercises,groupChangeExercises,type ChangeCategory} from '@/lib/what-changes';
@@ -12,7 +12,7 @@ import styles from './what-changes.module.css';
 type AiResult={draft:string;feedback?:ChangeFeedback;message?:string;model?:string};
 const groups=groupChangeExercises();
 type Response={observation:string;revision:string;revealed:boolean;ai?:AiResult};
-export default function WhatChanges({provider}:{provider:{name:string;disclosure:string}}){
+export default function WhatChanges({provider}:{provider:AiProvider}){
  const [selectedIds,setSelectedIds]=useState<Partial<Record<ChangeCategory,string>>>({});const [responses,setResponses]=useState<Record<string,Response>>({});const [format,setFormat]=useState<ExportFormat>('docx');
  const [category,setCategory]=useState<ChangeCategory>('Word choice');
  const [pending,setPending]=useState<string|null>(null);const busy=useRef(false);
@@ -22,11 +22,12 @@ export default function WhatChanges({provider}:{provider:{name:string;disclosure
  const position=group.examples.indexOf(selected);
  const exercise=selected.exercise;
  const answer=responses[exercise.id]??{observation:'',revision:'',revealed:false};
+ const needsMoreText=answer.observation.trim().length<20;
  function selectExample(id:string){setSelectedIds(previous=>({...previous,[category]:id}));}
  function move(direction:number){const next=group.examples[position+direction];if(next)selectExample(next.exercise.id);}
  function update(patch:Partial<Response>){setResponses(previous=>({...previous,[exercise.id]:{...(previous[exercise.id]??{observation:'',revision:'',revealed:false}),...patch}}));}
  async function requestFeedback(){
-  if(busy.current||answer.observation.trim().length<20)return;
+  if(busy.current||needsMoreText)return;
   const id=exercise.id,draft=answer.observation;
   busy.current=true;setPending(id);setErrors(previous=>({...previous,[id]:''}));
   try{
@@ -47,23 +48,22 @@ export default function WhatChanges({provider}:{provider:{name:string;disclosure
  <div className={styles.pair}>{(['a','b'] as const).map(version=><figure key={version}><figcaption>Version {version.toUpperCase()}</figcaption>{exercise.kind==='caption'&&<div className={styles.image}><Image src="/archive/sign-alphabet.jpg" alt="Historical engraved chart of hand signs representing letters" fill sizes="(max-width:700px) 90vw, 40vw"/></div>}{exercise.kind==='hierarchy'?<div className={styles.notice}>{exercise[version].split('\n').map((line,i)=><p key={line} className={i===(version==='a'?0:1)?styles.emphasis:undefined}>{line}</p>)}</div>:<p className={styles.sample}>{exercise[version]}</p>}</figure>)}</div>
  {exercise.kind==='caption'&&<p className={styles.credit}><a href="https://wellcomecollection.org/works/awq9wceu">Image: Wellcome Collection ↗</a> · Public Domain Mark. Practice captions are original.</p>}
  <label className={styles.field} htmlFor="change-observation"><strong>{exercise.prompt}</strong><span>Point to the changed detail and explain a possible effect. A precise explanation matters more than naming a term.</span><textarea id="change-observation" rows={4} maxLength={6000} value={answer.observation} onChange={e=>update({observation:e.target.value})}/></label>
- {!answer.revealed&&<><button className="button" disabled={!answer.observation.trim()} onClick={()=>update({revealed:true})}>Compare with a possible reading</button><p className="hint">Write a first thought to reveal the guidance.</p></>}
+ {!answer.revealed&&<><button className="button" disabled={!answer.observation.trim()} onClick={()=>update({revealed:true})}>Compare with a possible reading</button>{!answer.observation.trim()&&<p className="hint">Write a first thought to reveal the sample reading.</p>}</>}
  {answer.revealed&&<div className={styles.feedback}><h3>A possible reading</h3><p>{exercise.feedback}</p><h3>What could complicate it?</h3><p>{exercise.complication}</p><p>Useful terms: {exercise.terms.map((term,i)=><span key={term}>{i>0?' · ':''}<Link href={`/resources/analysis-reference#${term}`} target="_blank" rel="noopener noreferrer">{term.replace(/-/g,' ')} ↗</Link></span>)}</p><label className={styles.field} htmlFor="change-revision"><strong>Try it another way</strong><span>{exercise.transfer}</span><textarea id="change-revision" rows={3} maxLength={6000} value={answer.revision} onChange={e=>update({revision:e.target.value})}/></label></div>}
  <details className={styles.ai}>
- <summary><Sparkles size={17} aria-hidden="true"/> Optional AI feedback on my first reading</summary>
- <p>Request another possible interpretation and a question to test your thinking. AI can be mistaken; this is not a score or an answer key.</p>
- <AiModelInfo provider={provider}/>
- <p className="hint">Only clicking the button below sends this comparison and your first reading to the AI provider. Further thinking and other notes are not sent. Do not include names or private information. This site does not save your writing on the server.</p>
- <button className="button secondary" disabled={pending!==null||answer.observation.trim().length<20} onClick={requestFeedback}><Sparkles size={17} aria-hidden="true"/> {pending===exercise.id?'Getting feedback…':'Send my first reading for AI feedback'}</button>
- <p className="hint">Write at least 20 characters of your own explanation. Authored guidance above works without AI.</p>
- <div role="status" aria-live="polite">{pending&&<p>{pending===exercise.id?'Reading this comparison…':'Feedback is running for another comparison; you can keep writing here.'}</p>}</div>
+ <summary><Sparkles size={17} aria-hidden="true"/> Optional AI feedback</summary>
+ <p>Get another interpretation and a question to test your reading.</p>
+ <AiModelInfo provider={provider} tool="changes"/>
+ <button className="button secondary" disabled={pending!==null||needsMoreText} aria-describedby={needsMoreText?"change-minimum":undefined} onClick={requestFeedback}><Sparkles size={17} aria-hidden="true"/> {pending===exercise.id?'Getting feedback…':'Get AI feedback'}</button>
+ {needsMoreText&&<p className="hint" id="change-minimum">Write at least 20 characters in your first reading.</p>}
+ <div role="status" aria-live="polite">{pending&&(pending===exercise.id?<span className={styles.srOnly}>Getting feedback…</span>:<p>Getting feedback on another comparison. You can keep writing here.</p>)}</div>
  {errors[exercise.id]&&<p role="alert">{errors[exercise.id]}</p>}
- {answer.ai&&<div className={styles.feedback}><h3>AI feedback</h3><p className="hint">{answer.ai.model} · Feedback on the first reading submitted below.</p><details><summary>View the submitted reading</summary><p className={styles.submitted}>{answer.ai.draft}</p></details>{answer.ai.draft!==answer.observation&&<p className="hint">Your first reading has changed since this request. Request feedback again to include those changes.</p>}{answer.ai.feedback?<><p>{answer.ai.feedback.response}</p><h3>One possible interpretation</h3><p>{answer.ai.feedback.possibility}</p><h3>Test your reading</h3><p>{answer.ai.feedback.question}</p></>:<p>{answer.ai.message}</p>}</div>}
+ {answer.ai&&<div className={styles.feedback}><h3>AI feedback</h3><details><summary>View the submitted reading</summary><p className={styles.submitted}>{answer.ai.draft}</p></details>{answer.ai.draft!==answer.observation&&<p className="hint">You’ve edited your first reading. Request feedback again to include your changes.</p>}{answer.ai.feedback?<><p>{answer.ai.feedback.response}</p><h3>One possible interpretation</h3><p>{answer.ai.feedback.possibility}</p><h3>Test your reading</h3><p>{answer.ai.feedback.question}</p></>:<p>{answer.ai.message}</p>}</div>}
  </details>
  </section>
  <div className={styles.footer}><button className="button secondary" disabled={position===0} onClick={()=>move(-1)}>← Previous example</button><button className="button secondary" disabled={position===group.examples.length-1} onClick={()=>move(1)}>Next example →</button><ExportFormatSelect value={format} onChange={setFormat}/><button className="button secondary" disabled={!Object.keys(responses).length} onClick={exportWork}>Download all my notes</button></div>
  {position===group.examples.length-1&&<p className="hint">End of {category}. Choose another practice group above, or revisit an example in this group.</p>}
- <p className="hint">Switching examples or groups keeps your notes while this page is open. Download before leaving or reloading. Nothing is sent to AI unless you request feedback; notes are not saved on the server. A check mark means guidance was opened, not that an answer was correct.</p>
+ <p className="hint">You can switch examples without losing your notes. This site doesn’t save them on the server. A check mark means you opened the sample reading.</p>
  <p><Link href="/resources/analysis-reference">← Browse terms for analysis</Link></p>
  </div>;
 }

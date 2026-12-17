@@ -34,7 +34,7 @@ test('adapter collects only numeric token counters and normalized finish reason'
  const originalFetch=globalThis.fetch;const old=process.env.FIREWORKS_API_KEY;process.env.FIREWORKS_API_KEY='fake-test-key';
  try{
  globalThis.fetch=async()=>Response.json({choices:[{message:{content:'PRIVATE MODEL REPLY'},finish_reason:'PRIVATE UNKNOWN VALUE'}],usage:{prompt_tokens:20,completion_tokens:10,total_tokens:30,completion_tokens_details:{reasoning_tokens:5},secret:'PRIVATE'}});
- const logs:unknown[]=[];const text=await askModel('PRIVATE SYSTEM','PRIVATE DATA',4096,30000,{model:'accounts/fireworks/models/deepseek-v4p1-flash-1017',name:'DeepSeek V4.1 Flash 1017',disclosure:'Fireworks'},x=>logs.push(x));
+ const logs:unknown[]=[];const text=await askModel('PRIVATE SYSTEM','PRIVATE DATA',4096,30000,{model:'accounts/fireworks/models/deepseek-v4p1-flash-1017',name:'DeepSeek V4.1 Flash 1017',host:'Fireworks',disclosure:'Fireworks'},x=>logs.push(x));
  assert.equal(text,'PRIVATE MODEL REPLY');assert.equal(JSON.stringify(logs).includes('PRIVATE'),false);
  assert.deepEqual((logs[0] as CloseDiagnostic).usage,{inputTokens:20,outputTokens:10,totalTokens:30,reasoningTokens:5});assert.equal((logs[0] as CloseDiagnostic).finishReason,'other');
  }finally{globalThis.fetch=originalFetch;if(old===undefined)delete process.env.FIREWORKS_API_KEY;else process.env.FIREWORKS_API_KEY=old;}

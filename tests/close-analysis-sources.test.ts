@@ -23,7 +23,7 @@ test('every catalog source is allowlisted and has explicit display metadata', ()
 test('selector renders canonical labels for every source and preserves A/B/C', () => {
  const sources = closeSources();
  const render = (items: typeof sources) => renderToStaticMarkup(createElement(CloseAnalysis, {
-  sources: items, provider: {name: 'Test', disclosure: 'Test provider'}, live: false,
+  sources: items, provider: {name: 'Test', host: 'Test host', disclosure: 'Test provider'}, live: false,
  }));
  const labels = (html: string) => [...html.matchAll(/<span class="mono">([^<]+)<\/span>/g)]
   .map(match => match[1]).filter(label => /^[A-Z] \/ /.test(label));

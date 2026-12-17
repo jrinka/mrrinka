@@ -1,4 +1,5 @@
 "use client";
+import AiModelInfo, { type AiProvider } from "./ai-model-info";
 import { Sparkles, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
 import { closeRequest, wordCount, type CloseSource } from "@/lib/close-analysis";
@@ -10,7 +11,7 @@ import ExportFormatSelect from "./export-format";
 type Work={area:string;feature:string;evidence:string;draft:string;reflection:string;records:PracticeRecord[]};
 const empty=():Work=>({area:"",feature:"",evidence:"",draft:"",reflection:"",records:[]});
 const storageKey="close-analysis-local-v1";
-export default function CloseAnalysis({sources,provider,live}:{sources:CloseSource[];provider:{name:string;disclosure:string};live:boolean}){
+export default function CloseAnalysis({sources,provider,live}:{sources:CloseSource[];provider:AiProvider;live:boolean}){
  const [format,setFormat]=useState<ExportFormat>("docx");
  const [selected,setSelected]=useState(sources[0].id);
  const [works,setWorks]=useState<Record<string,Work>>({});
@@ -53,19 +54,17 @@ export default function CloseAnalysis({sources,provider,live}:{sources:CloseSour
  <img style={{width:`${zoom}%`,maxWidth:"none"}} src={`/close-analysis/${source.images[page]}`} alt={`${source.credit} Source page ${page+1}. A text version is available immediately below.`}/></div>
  <details className="close-transcript"><summary>Read text / neutral visual description</summary><p className="hint">Prepared from the supplied adapted source. Line wrapping differs from the image. Check visual details against the source above.</p><div>{source.transcript}</div></details>
  </section>
- <section className="close-writing" aria-label="Your response"><span className="mono">02 / ONE FEATURE, ONE PARAGRAPH</span><h2>What is this choice doing?</h2><p>{source.prompt}</p><p className="hint">Aim for 80–150 words; a shorter, precise explanation is fine. Maximum: 180 words.</p>
+ <section className="close-writing" aria-label="Your response"><span className="mono">02 / ONE FEATURE, ONE PARAGRAPH</span><h2>What is this choice doing?</h2><p>{source.prompt}</p><p className="hint">Aim for 80–150 words. The limit is 180.</p>
  <form onSubmit={submit}><fieldset disabled={busy||!ready} className="refinery-fields">
  <label className="field"><span className="field-label">Your focus<FieldRequirement/></span><span className="hint">A word or phrase is enough: text, image, headline, or a paragraph.</span><input required maxLength={100} value={work.area} onChange={e=>update({area:e.target.value})}/></label>
  <label className="field"><span className="field-label">One feature or choice<FieldRequirement/></span><input required minLength={3} maxLength={200} value={work.feature} onChange={e=>update({feature:e.target.value})}/></label>
  <label className="field"><span className="field-label">Precise evidence<FieldRequirement/></span><span className="hint">Use one or two brief quotations, or describe an exact visual detail and where it appears.</span><textarea required minLength={10} maxLength={700} rows={3} value={work.evidence} onChange={e=>update({evidence:e.target.value})}/></label>
  <label className="field"><span className="field-label">Your short response<FieldRequirement/></span><span className="hint">Explain how your chosen detail supports an effect or function in this particular context.</span><textarea required minLength={20} maxLength={1800} rows={8} value={work.draft} onChange={e=>update({draft:e.target.value})}/></label><p className={count>180?"error":"hint"} aria-live="polite">{count} words · one paragraph</p>
  {previous&&<label className="field"><span className="field-label">Revision note: what did you change, and why?<FieldRequirement required={false}/></span><textarea rows={2} maxLength={500} value={work.reflection} onChange={e=>update({reflection:e.target.value})}/></label>}
- <details><summary>Check your own explanation</summary><ul><li>Can I point to the exact detail behind my claim?</li><li>Have I explained how the choice works, rather than only naming it?</li><li>Does the proposed effect fit this audience and context?</li></ul><p>Revise this same paragraph. You decide which feedback is supported by the source.</p></details>
- <p className="hint">AI reads the transcript and your entries, not the source image. It offers feedback, not grades, and may be mistaken.</p>
- {!live&&<p className="close-local-note">AI feedback is currently unavailable. Writing, self-review, and downloads still work.</p>}
- <button className="button" disabled={count>180||!work.draft.trim()||!work.evidence.trim()||!work.feature.trim()||!work.area}>{busy?<><RefreshCw className="spin" size={16} aria-hidden="true"/> Checking your work…</>:<><Sparkles size={16} aria-hidden="true"/>{previous?"Get feedback on this revision":"Get feedback on this paragraph"}</>}</button>
+ <details><summary>Check your own explanation</summary><ul><li>Can I point to the exact detail behind my claim?</li><li>Have I explained how the choice works, rather than only naming it?</li><li>Does the proposed effect fit this audience and context?</li></ul><p>Revise your paragraph above.</p></details>
+ {live ? <AiModelInfo provider={provider} tool="close"/> : <p className="close-local-note">AI feedback is unavailable. You can still write, review, and download your work.</p>}
+ <button className="button" disabled={!live||count>180||!work.draft.trim()||!work.evidence.trim()||!work.feature.trim()||!work.area}>{busy?<><RefreshCw className="spin" size={16} aria-hidden="true"/> Checking your work…</>:<><Sparkles size={16} aria-hidden="true"/>{previous?"Get feedback on this revision":"Get feedback on this paragraph"}</>}</button>
  </fieldset></form>
- <p className="hint">When enabled, feedback sends your entries and source text to {provider.disclosure}. Do not include personal information. Nothing is submitted to a teacher.</p>
  {error&&<p role="alert" className="error">{error}</p>}
  <div aria-live="polite" aria-busy={busy}>{latest&&<section className="passage-feedback"><span className="mono">03 / {latest.refused?"FEEDBACK NOT PROVIDED":"FEEDBACK → REVISE THE SAME RESPONSE"}</span><p style={{whiteSpace:"pre-line"}}>{latest.feedback}</p><p className="hint">Feedback applies to the saved attempt below{latest.draft!==work.draft||latest.evidence!==evidence?", not your current edits":""}.</p><details><summary>View the submitted attempt</summary><p style={{whiteSpace:"pre-line"}}>{latest.evidence}</p><p>{latest.draft}</p></details></section>}</div>
  <div className="refinery-save"><ExportFormatSelect storage="tab" showStorageNote={false} value={format} onChange={setFormat}/><button type="button" className="button secondary" disabled={busy||!ready} onClick={()=>downloadRecord(`Close Analysis — practice record\n${source.credit}\n${source.url}\nTask: ${source.prompt}\n\n${formatPracticeRecord(work.records)}\n\nCurrent working response (may not have feedback)\n${evidence}\n\n${work.draft}\n\nRevision note: ${work.reflection}`,`close-analysis-${selected}.txt`,format)}>Download this source’s record</button><p className="hint">Includes your current notes and all feedback attempts for this source. Source scans and the full transcript are not included.</p></div>

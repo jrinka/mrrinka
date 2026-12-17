@@ -1,4 +1,5 @@
 "use client";
+import AiModelInfo, { type AiProvider } from "./ai-model-info";
 import ExportFormatSelect from "./export-format";
 import type {ExportFormat} from "@/lib/practice-record";
 
@@ -63,7 +64,7 @@ function extractPassage(raw: string) {
   return candidates[Math.floor(Math.random() * candidates.length)] ?? null;
 }
 
-export default function PassagePractice({provider}:{provider:{name:string;disclosure:string}}) {
+export default function PassagePractice({provider}:{provider:AiProvider}) {
  const [exportFormat,setExportFormat]=useState<ExportFormat>("docx");
   const [passage, setPassage] = useState<Passage | null>(null);
   const [response, setResponse] = useState("");
@@ -191,8 +192,8 @@ export default function PassagePractice({provider}:{provider:{name:string;disclo
         </div>
       </section>
       <div aria-live="polite">
-        {feedback && <section className="passage-feedback"><span className="mono">FIRST RESPONSE</span><h2>Feedback</h2><p>{feedback}</p><small>AI feedback can be inaccurate. Check it against the passage.</small></section>}
-        {revisionFeedback && <section className="passage-feedback"><span className="mono">REFINED RESPONSE</span><h2>Revision feedback</h2><p>{revisionFeedback}</p><small>Keep testing your interpretation against the passage.</small></section>}
+        {feedback && <section className="passage-feedback"><span className="mono">FIRST RESPONSE</span><h2>Feedback</h2><p>{feedback}</p></section>}
+        {revisionFeedback && <section className="passage-feedback"><span className="mono">REFINED RESPONSE</span><h2>Revision feedback</h2><p>{revisionFeedback}</p></section>}
         {(feedback || revisionFeedback) && <SiteFeedback target="passage-practice" />}
       </div>
       </div>
@@ -206,8 +207,8 @@ export default function PassagePractice({provider}:{provider:{name:string;disclo
         >
           <textarea id="passage-response" rows={11} readOnly={submitted} disabled={loadingFeedback || loadingPassage} maxLength={8000} value={response} onChange={(event) => { setResponse(event.target.value); setFeedback(""); }} placeholder="Start with a detail: a word, image, pattern, shift, or structural choice…" />
         </div>
+        <AiModelInfo provider={provider} tool="passage"/>
         <div className="passage-actions"><button className="button" onClick={() => requestFeedback()} disabled={submitted || !passage || !response.trim() || loadingFeedback || loadingPassage}>{loadingFeedback ? <><RefreshCw className="spin" size={16} /> Reading…</> : <><Sparkles size={16} /> {submitted ? "Original submitted" : "Get feedback on this paragraph"}</>}</button><button className={`button secondary ${exported ? "is-confirmed" : ""}`} onClick={download} disabled={!passage&&!response&&!revision} aria-live="polite">{exported ? <><Check size={16} /> Download ready</> : <><Download size={16} /> Download record</>}</button></div>
-        <p className="passage-privacy">Feedback addresses your analysis; it cannot write assessment work for you. Your writing is processed by {provider.disclosure}; it is not stored by this site. Do not include names, contact details, student IDs or other personally identifiable information. Nothing is sent to your teacher automatically.</p>
       </section>
 
       {submitted && <section className="passage-panel passage-response passage-revision">

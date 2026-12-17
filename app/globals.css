@@ -1319,11 +1319,11 @@ h3 {
   justify-content: center;
   gap: 8px;
 }
-.passage-privacy {
-  margin: 12px 22px 0;
-  color: var(--muted);
-  font-size: 0.72rem;
-}
+.ai-notice { margin: 12px 0; }
+.ai-notice p { margin: 0; }
+.ai-notice p + p { margin-top: 6px; }
+.ai-notice strong { color: var(--ink); }
+.passage-response .ai-notice { margin: 12px 22px 0; }
 .passage-console > .error,
 .passage-feedback {
   grid-column: 1 / -1;

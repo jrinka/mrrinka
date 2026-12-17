@@ -28,7 +28,7 @@ test("a Fireworks key selects DeepSeek and sends the key only to the server-side
     assert.equal(body.reasoning_effort, "low");
     return Response.json({ choices: [{ message: { content: '{"allowed":true}' }, finish_reason: "stop" }] });
   };
-  assert.deepEqual(feedbackProvider(), { model:"accounts/fireworks/models/deepseek-v4p1-flash-1017", name:"DeepSeek V4.1 Flash 1017", disclosure:"DeepSeek V4.1 Flash 1017, developed by DeepSeek and hosted by Fireworks" });
+  assert.deepEqual(feedbackProvider(), { model:"accounts/fireworks/models/deepseek-v4p1-flash-1017", name:"DeepSeek V4.1 Flash 1017", host:"Fireworks", disclosure:"DeepSeek V4.1 Flash 1017, developed by DeepSeek and hosted by Fireworks" });
   assert.equal(await askModel("scope", { draft:"test" }), '{"allowed":true}');
   assert.ok(called);
 });
