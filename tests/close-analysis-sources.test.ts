@@ -34,6 +34,19 @@ test('selector renders canonical labels for every source and preserves A/B/C', (
  assert.deepEqual(labels(render([{...sources[0], typeLabel: 'SYNTHETIC TYPE'}])), ['A / SYNTHETIC TYPE']);
 });
 
+test("Close Analysis shows one source-specific warning only when feedback is available", () => {
+ const render = (live: boolean) => renderToStaticMarkup(createElement(CloseAnalysis, {
+  sources: closeSources(), provider: {name: "Test", host: "Test host", disclosure: "Test provider"}, live,
+ }));
+ const enabled = render(true);
+ assert.equal(enabled.match(/AI can be wrong/g)?.length, 1);
+ assert.equal(enabled.match(/Test via Test host/g)?.length, 1);
+ assert.match(enabled, /The AI can’t see the image/);
+ const unavailable = render(false);
+ assert.match(unavailable, /AI feedback is unavailable/);
+ assert.doesNotMatch(unavailable, /AI can be wrong|Test via Test host/);
+});
+
 test('lightweight request validation does not bundle the transcript catalog', async () => {
  const result = await build({entryPoints: ['lib/close-analysis.ts'], bundle: true,
   write: false, metafile: true, platform: 'browser'});

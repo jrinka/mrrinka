@@ -7,7 +7,7 @@ const notices = {
   passage: { material: "the passage and your drafts", source: "the passage" },
   close: { material: "your entries and the source transcript", source: "the original image" },
   refinery: { material: "your entries and any previous draft", source: "your evidence" },
-  inquiry: { material: "your notes, working idea, and conversation so far", source: "your evidence" },
+  inquiry: { material: "your text choices, notes, working idea, and conversation so far", source: "your evidence" },
 };
 
 export default function AiModelInfo({ provider, tool }: { provider: AiProvider; tool: keyof typeof notices }) {
