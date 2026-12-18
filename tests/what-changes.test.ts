@@ -28,6 +28,8 @@ test('feedback uses canonical comparison and releases only reviewed output',asyn
  assert.equal(calls.length,3);
  assert.equal((calls[0].material as {exercise:{a:string}}).exercise.a,'The official entered the room.');
  assert.match(calls[1].system,/not a single correct answer/);
+ assert.match(calls[1].system,/versions A and B as the complete exercise/);
+ assert.match(calls[2].system,/Reject questions that require details outside the comparison/);
 });
 test('scope refusal never requests generated feedback',async()=>{
  let calls=0;const result=await getChangeFeedback(input,async()=>{calls++;return '{"allowed":false}';});

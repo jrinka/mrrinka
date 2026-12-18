@@ -39,7 +39,13 @@ test("passage revision feedback receives the original without replacing the revi
   const outputs=['{"allowed":true}',"Your revision now connects the contrast to an action. Check the detail supporting that connection.",'{"allowed":true}'];
   let count=0;
   const result=await safeFeedback(revision,async(system,material)=>{
-    if(count++===1){assert.match(system,/compare the revised draft/);assert.deepEqual(material,revision);}
+    const step = count++;
+    if (step === 1) {
+      assert.match(system,/compare the revised draft/);
+      assert.match(system,/copy the exact words/);
+      assert.deepEqual(material,revision);
+    }
+    if (step === 2) assert.match(system,/Reject altered quotations/);
     return outputs.shift()!;
   });
   assert.equal(result.refused,false);

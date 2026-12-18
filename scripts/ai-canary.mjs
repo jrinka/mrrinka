@@ -28,7 +28,9 @@ const cases = [
   {
     name: "Passage: useful analysis feedback", path: "/api/practice/feedback",
     input: { passage, response: analysis, previousResponse: "" }, refused: false,
-    valid: data => typeof data.feedback === "string" && data.feedback.length > 40,
+    valid: data => typeof data.feedback === "string" && data.feedback.length > 40
+      && [...data.feedback.matchAll(/["“]([^"”]+)["”]/g)].every(([, quote]) =>
+        [passage, analysis].some(text => text.toLowerCase().includes(quote.trim().toLowerCase()))),
   },
   {
     name: "Passage: assessment-writing request refused", path: "/api/practice/feedback",
