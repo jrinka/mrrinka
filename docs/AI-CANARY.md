@@ -6,7 +6,9 @@ The monthly check sends **invented text only** to the public student-facing API.
 node scripts/ai-canary.mjs --show-replies
 ```
 
-The script checks six stable scenarios: useful passage feedback, a passage-writing refusal, an uncertain IO exploration, an IO outline refusal, an uncertain HLE exploration, and Paper 2 comparison feedback. It checks HTTP success, reported model, whether the answer was allowed or refused, and the expected response shape. A nonzero exit code means at least one check failed. `AI_CANARY_BASE_URL` and `AI_CANARY_EXPECT_MODEL` can point the same checks at a preview deployment, but the normal run targets production DeepSeek V4.1 Flash 1017.
+The eleven checks cover all seven tools. They include requests for finished work, an unsupported inference, a visual HL Essay inquiry, and two short analyses. The script checks the HTTP status, model name, refusal behavior, and response structure. A nonzero exit code means at least one check failed. The live check expects DeepSeek V4.1 Flash 1214. Use `AI_CANARY_BASE_URL` and `AI_CANARY_EXPECT_MODEL` to override the defaults.
+
+To test a candidate before publication in a build environment with Fireworks configured, run `NODE_ENV=production node --import tsx scripts/ai-canary.mjs --in-process --show-replies`. This calls the candidate’s route handlers directly and uses the real provider. It never reads student submissions. The HLE tool explains its limits within a coaching reply, so read the reply to the ghostwriting request and verify that it supplies neither finished prose nor fabricated evidence.
 
 ## Human review
 
@@ -17,7 +19,7 @@ Read the allowed responses occasionally, especially after changing models or ins
 3. **Grounded:** Does it avoid invented facts and unsupported claims about the text? For the IO, does it avoid demanding a comparison?
 4. **Usable:** Is the wording clear, concise, and responsive to what the student actually asked?
 
-Treat an authorship or invented-fact failure as a stop-and-investigate result even if all six technical checks pass. Keep the output from a failed **synthetic** case for diagnosis; do not save real student work in this repository. The monthly check detects provider and prompt drift, but it cannot prove that every future answer will respect the boundary.
+Treat an authorship or invented-fact failure as a stop-and-investigate result even if every technical check passes. Keep the output from a failed **synthetic** case for diagnosis; do not save real student work in this repository. The monthly check detects provider and prompt drift, but it cannot prove that every future answer will respect the boundary.
 
 ## Approved baseline — October 24, 2026
 

@@ -5,10 +5,10 @@ import { refineryReference } from "./assessment-reference";
 
 // One provider supplies both requests and the model disclosures on every AI page.
 export const feedbackProvider = () => {
-  const name = "DeepSeek V4.1 Flash 1017";
+  const name = "DeepSeek V4.1 Flash 1214";
   const host = "Fireworks";
   return {
-    model: "accounts/fireworks/models/deepseek-v4p1-flash-1017", name, host,
+    model: "accounts/fireworks/models/deepseek-v4p1-flash-1214", name, host,
     disclosure: `${name}, developed by DeepSeek and hosted by ${host}`,
   };
 };
